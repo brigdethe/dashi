@@ -168,7 +168,8 @@ export interface CheckDetailsOverviewData {
   payroll: {
     currencyLabel: string;
     lines: PayrollLine[];
-    stillOwes: string;
+    paid: number;
+    owes: number;
   };
   myDetails: MyDetailsData;
 }

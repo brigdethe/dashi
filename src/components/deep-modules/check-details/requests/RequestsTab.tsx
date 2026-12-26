@@ -4,7 +4,7 @@ import { INITIAL_REQUESTS } from './requestsData';
 import type { RequestChangeEntry, RequestChangeState, RequestSeverity } from './requestsTypes';
 import {
   DeepModuleButton,
-  DeepModuleCard,
+  DeepModuleSection,
   DeepModuleInput,
   DeepModuleLayout,
   DeepModulePane,
@@ -177,21 +177,21 @@ export function RequestsTab({
 
         <div className="deep-module-scroll-content thin-scrollbar requests-tab__aside-content">
           {/* Request Status Metrics */}
-          <DeepModuleCard id="requests-status-summary" title="Room requests">
+          <DeepModuleSection id="requests-status-summary" title="Room requests">
             <div className="space-y-2.5 text-[12.5px]">
-              <div className="flex items-center justify-between border-b border-[#2563EB]/10 pb-2 dark:border-white/10">
+              <div className="flex items-center justify-between border-b border-[var(--brand)]/10 pb-2 dark:border-white/10">
                 <span className="text-[#555555] dark:text-[#9CA3AF]">All requests</span>
                 <span className="font-[550] text-[#111111] dark:text-[#F3F4F6]">
                   {requests.length}
                 </span>
               </div>
-              <div className="flex items-center justify-between border-b border-[#2563EB]/10 pb-2 dark:border-white/10">
+              <div className="flex items-center justify-between border-b border-[var(--brand)]/10 pb-2 dark:border-white/10">
                 <span className="text-[#555555] dark:text-[#9CA3AF]">To do</span>
-                <span className="font-[550] text-[#2563EB] dark:text-[#60A5FA]">
+                <span className="font-[550] text-[var(--brand)] dark:text-[var(--brand-bright)]">
                   {pendingCount}
                 </span>
               </div>
-              <div className="flex items-center justify-between border-b border-[#2563EB]/10 pb-2 dark:border-white/10">
+              <div className="flex items-center justify-between border-b border-[var(--brand)]/10 pb-2 dark:border-white/10">
                 <span className="text-[#555555] dark:text-[#9CA3AF]">Done</span>
                 <span className="font-[550] text-[#14B83C] dark:text-[#34D399]">
                   {acceptedCount}
@@ -204,10 +204,10 @@ export function RequestsTab({
                 </span>
               </div>
             </div>
-          </DeepModuleCard>
+          </DeepModuleSection>
 
           {/* Verification Policy Notice */}
-          <DeepModuleCard id="requests-policy-notice" title="How requests work">
+          <DeepModuleSection id="requests-policy-notice" title="How requests work">
             <div className="space-y-2 text-[12px] leading-relaxed text-[#555555] dark:text-[#9CA3AF]">
               <p>
                 Anything the guest asks for during the stay goes here, and to Room requests
@@ -217,7 +217,7 @@ export function RequestsTab({
                 A request can be cancelled until it is done.
               </p>
             </div>
-          </DeepModuleCard>
+          </DeepModuleSection>
         </div>
       </DeepModulePane>
 

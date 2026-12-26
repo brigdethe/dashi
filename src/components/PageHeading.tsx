@@ -17,7 +17,7 @@ export const PageHeading: React.FC<PageHeadingProps> = ({
       </h1>
 
       <div
-        className="mt-3 h-[3px] w-24 rounded-[1px] bg-[#2563EB]"
+        className="mt-3 h-[3px] w-24 rounded-[1px] bg-[var(--brand)]"
         aria-hidden="true"
       />
 

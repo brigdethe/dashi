@@ -90,7 +90,7 @@ const ItemButton: React.FC<ItemButtonProps> = ({
     <button
       type="button"
       onClick={() => onSelect?.(item.id)}
-      className={`beacon-type-primary-content beacon-text-body relative z-[1] flex min-w-0 w-full cursor-pointer items-center gap-2.5 rounded-[14px] text-left tracking-[-0.01em] transition-colors duration-200 hover:bg-[#2563EB]/10 hover:font-[550] hover:text-[#111111] active:bg-[#2563EB]/15 dark:hover:bg-[#2563EB]/20 dark:hover:text-[#F3F4F6] ${
+      className={`beacon-type-primary-content beacon-text-body relative z-[1] flex min-w-0 w-full cursor-pointer items-center gap-2.5 rounded-[14px] text-left tracking-[-0.01em] transition-colors duration-200 hover:bg-[var(--brand)]/10 hover:font-[550] hover:text-[#111111] active:bg-[var(--brand)]/15 dark:hover:bg-[var(--brand)]/20 dark:hover:text-[#F3F4F6] ${
         nested ? 'px-3 py-2' : 'px-3 py-2.5'
       } ${selected ? '!bg-transparent !font-[550] !text-white hover:!bg-transparent hover:!text-white active:!bg-transparent dark:!bg-transparent dark:!text-white dark:hover:!bg-transparent' : ''}`}
     >

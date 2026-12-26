@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { DeepModuleButton } from '../../DeepModulePrimitives';
 
-export { DeepModuleCard as OverviewCard } from '../../DeepModulePrimitives';
+export { DeepModuleSection as OverviewCard } from '../../DeepModulePrimitives';
 
 export const PLACEHOLDER_NOTE_ID = 'check-details-overview-placeholder-note';
 

@@ -42,6 +42,7 @@ import './deep-modules/continue-joining/continue-joining.css';
 import './deep-modules/request-letter/request-letter.css';
 import './deep-modules/self-service/self-service.css';
 import './deep-modules/check-details/overview/overview.css';
+import './charts/hotel/hotel-charts.css';
 import './deep-modules/check-details/documents/documents.css';
 import {
   DEFAULT_RECORD_SECTION,
@@ -224,7 +225,7 @@ export const DeepModulePanel: React.FC<DeepModulePanelProps> = ({
         transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
         aria-label={`${item.label} module`}
       >
-        <div className="deep-module-surface relative z-10 flex h-full min-h-0 flex-col overflow-hidden rounded-[24px] border border-[#2563EB]/25 bg-white shadow-[-10px_8px_30px_-10px_rgba(15,23,42,0.22)] dark:border-white/10 dark:bg-[#1C2230]">
+        <div className="deep-module-surface relative z-10 flex h-full min-h-0 flex-col overflow-hidden rounded-[24px] border border-[var(--brand)]/25 bg-white shadow-[-10px_8px_30px_-10px_rgba(15,23,42,0.22)] dark:border-white/10 dark:bg-[#1C2230]">
           <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={item.id}
@@ -368,7 +369,7 @@ export const DeepModulePanel: React.FC<DeepModulePanelProps> = ({
         </div>
         <button
           type="button"
-          className="deep-module-resize absolute -left-1 top-0 z-20 h-full w-2 touch-none cursor-ew-resize bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+          className="deep-module-resize absolute -left-1 top-0 z-20 h-full w-2 touch-none cursor-ew-resize bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
           onPointerDown={handleResizePointerDown}
           onPointerMove={handleResizePointerMove}
           onPointerUp={finishResize}
@@ -421,7 +422,7 @@ export const DeepModuleReopenButton: React.FC<DeepModuleReopenButtonProps> = ({
         key={`${item.id}-reopen`}
         type="button"
         onClick={onOpen}
-        className="deep-module-reopen group absolute z-30 flex h-8 w-12 -translate-y-1/2 items-center justify-start rounded-full border border-[#2563EB]/25 bg-white pl-0.5 text-[#111111] shadow-[-4px_4px_14px_-6px_rgba(15,23,42,0.3)] transition-[box-shadow,transform] duration-200 hover:-translate-y-[calc(50%+1px)] hover:shadow-[-4px_5px_16px_-5px_rgba(15,23,42,0.38)] dark:border-white/10 dark:bg-[#1C2230] dark:text-white"
+        className="deep-module-reopen group absolute z-30 flex h-8 w-12 -translate-y-1/2 items-center justify-start rounded-full border border-[var(--brand)]/25 bg-white pl-0.5 text-[#111111] shadow-[-4px_4px_14px_-6px_rgba(15,23,42,0.3)] transition-[box-shadow,transform] duration-200 hover:-translate-y-[calc(50%+1px)] hover:shadow-[-4px_5px_16px_-5px_rgba(15,23,42,0.38)] dark:border-white/10 dark:bg-[#1C2230] dark:text-white"
         initial={{ x: '100%' }}
         animate={{ x: 0 }}
         exit={{ x: '100%' }}

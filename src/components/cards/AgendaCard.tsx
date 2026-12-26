@@ -95,7 +95,7 @@ function AlertRow({ item }: { item: AgendaRow }) {
   return (
     <button
       type="button"
-      className="flex w-full min-w-0 items-center gap-2.5 rounded-[14px] px-2.5 py-2.5 text-left transition-colors duration-150 cursor-pointer hover:bg-[#2563EB]/10 active:bg-[#2563EB]/15 dark:hover:bg-[#2563EB]/20"
+      className="flex w-full min-w-0 items-center gap-2.5 rounded-[14px] px-2.5 py-2.5 text-left transition-colors duration-150 cursor-pointer hover:bg-[var(--brand)]/10 active:bg-[var(--brand)]/15 dark:hover:bg-[var(--brand)]/20"
     >
       <Icon
         className="h-[17px] w-[17px] shrink-0 text-[#444444] dark:text-[#D1D5DB]"
@@ -151,7 +151,7 @@ function AlertList({
           key={item.id}
           className={
             index > 0
-              ? 'border-t border-[#2563EB]/12 dark:border-white/10'
+              ? 'border-t border-[var(--brand)]/12 dark:border-white/10'
               : undefined
           }
         >
@@ -207,7 +207,7 @@ export const AgendaCard: React.FC<AgendaCardProps> = ({
         <div
           role="tablist"
           aria-label="Alert filters"
-          className="relative inline-flex max-w-full shrink-0 items-center overflow-x-auto rounded-full border border-[#2563EB]/30 bg-[#F4F4F2] p-0.5 dark:border-white/10 dark:bg-[#1F2937]"
+          className="relative inline-flex max-w-full shrink-0 items-center overflow-x-auto rounded-full border border-[var(--brand)]/30 bg-[#F4F4F2] p-0.5 dark:border-white/10 dark:bg-[#1F2937]"
         >
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;

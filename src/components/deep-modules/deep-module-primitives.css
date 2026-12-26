@@ -20,26 +20,21 @@
   flex: var(--beacon-deep-secondary-share);
 }
 
-.deep-module-card {
+.deep-module-section {
   min-width: 0;
-  border: 1px solid var(--beacon-color-border-nested);
-  border-radius: var(--beacon-radius-nested-card);
-  background: var(--beacon-color-surface-nested);
-  padding: 0.875rem;
-  box-shadow: var(--beacon-shadow-nested-card);
 }
 
-.deep-module-card__header {
+.deep-module-section__header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
   margin-bottom: 0.875rem;
   padding-bottom: 0.625rem;
-  border-bottom: 1px solid rgb(37 99 235 / 0.1);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 10%, transparent);
 }
 
-.deep-module-card__title {
+.deep-module-section__title {
   display: flex;
   align-items: center;
   gap: 0.375rem;
@@ -50,21 +45,7 @@
   letter-spacing: -0.025em;
 }
 
-.deep-module-card--primary {
-  border-color: var(--beacon-color-border-primary);
-  border-radius: var(--beacon-radius-primary-card);
-  background: var(--beacon-color-surface-primary);
-  box-shadow: var(--beacon-shadow-primary-card);
-}
-
-.deep-module-card--nested {
-  border-color: var(--beacon-color-border-nested);
-  border-radius: var(--beacon-radius-nested-card);
-  background: var(--beacon-color-surface-nested);
-  box-shadow: var(--beacon-shadow-nested-card);
-}
-
-.dark .deep-module-card__header {
+.dark .deep-module-section__header {
   border-bottom-color: rgb(255 255 255 / 0.08);
 }
 
@@ -107,7 +88,7 @@ td.joining-table__primary {
   }
 
   .deep-module-table--stacks > tbody > tr {
-    border-bottom: 1px solid rgb(37 99 235 / 0.12);
+    border-bottom: 1px solid color-mix(in srgb, var(--brand) 12%, transparent);
     padding: 0.625rem 0;
   }
 
@@ -247,8 +228,8 @@ td.joining-table__primary {
     padding-right: 0;
   }
 
-  /* One column here, so a card would otherwise span the panel. */
-  .deep-module-layout .deep-module-card {
+  /* One column here, so labels would otherwise drift far from their values. */
+  .deep-module-layout .deep-module-section {
     width: 100%;
     max-width: 32rem;
   }

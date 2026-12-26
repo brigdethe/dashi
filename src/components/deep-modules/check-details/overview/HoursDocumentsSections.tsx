@@ -6,7 +6,7 @@ import {
   IconPlaceholderAction,
   PlaceholderAction,
 } from './OverviewPrimitives';
-import { DeepModuleCard } from '../../DeepModulePrimitives';
+import { DeepModuleSection } from '../../DeepModulePrimitives';
 
 const money = (amount: number) => amount.toLocaleString('en-GB', { minimumFractionDigits: 2 });
 
@@ -16,7 +16,7 @@ export function HoursLoggedSection({ periods }: { periods: HoursPeriod[] }) {
   const highest = Math.max(1, ...(selected?.days.map((day) => day.amount) ?? []));
 
   return (
-    <DeepModuleCard
+    <DeepModuleSection
       id="hours-logged"
       title="Charges by night"
       className="overview-card--hours h-full"
@@ -59,7 +59,7 @@ export function HoursLoggedSection({ periods }: { periods: HoursPeriod[] }) {
               <div key={day.label} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
                 <span className="beacon-type-chart-label tabular-nums text-[#5F6368] dark:text-[#AEB6C3]">{day.amount}</span>
                 <span
-                  className="w-full max-w-6 rounded-t bg-[#93C5FD] dark:bg-[#3B82F6]"
+                  className="w-full max-w-6 rounded-t bg-[var(--brand-mid)] dark:bg-[var(--brand-lively)]"
                   style={{ height: `${Math.max(3, (day.amount / highest) * 64)}px` }}
                 />
                 <span className="beacon-type-chart-label text-[#8A8A8A] dark:text-[#9CA3AF]">{day.label}</span>
@@ -71,7 +71,7 @@ export function HoursLoggedSection({ periods }: { periods: HoursPeriod[] }) {
           </p>
         </>
       ) : null}
-    </DeepModuleCard>
+    </DeepModuleSection>
   );
 }
 

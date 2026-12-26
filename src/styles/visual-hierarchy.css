@@ -1,16 +1,36 @@
 :root {
+  /* The hotel's colour. Change this one line; every shade below follows it. */
+  --brand: #0e7c5a;
+  --brand-strong: color-mix(in srgb, var(--brand) 82%, #000);
+  --brand-deep: color-mix(in srgb, var(--brand) 58%, #000);
+  --brand-ink: color-mix(in srgb, var(--brand) 36%, #000);
+  --brand-lively: color-mix(in srgb, var(--brand) 86%, #fff);
+  --brand-bright: color-mix(in srgb, var(--brand) 58%, #fff);
+  --brand-mid: color-mix(in srgb, var(--brand) 42%, #fff);
+  --brand-soft: color-mix(in srgb, var(--brand) 28%, #fff);
+  --brand-pale: color-mix(in srgb, var(--brand) 16%, #fff);
+  --brand-wash: color-mix(in srgb, var(--brand) 7%, #fff);
+  --brand-night: color-mix(in srgb, var(--brand) 45%, #1c2230);
+  /* The sky behind the board, light to dark. */
+  --brand-sky-1: color-mix(in srgb, var(--brand) 10%, #fff);
+  --brand-sky-2: color-mix(in srgb, var(--brand) 31%, #fff);
+  --brand-sky-3: color-mix(in srgb, var(--brand) 48%, #fff);
+  --brand-sky-4: color-mix(in srgb, var(--brand) 60%, #fff);
+  /* A normal, nothing-to-do status. Grey, so green can go on meaning "good". */
+  --status-normal: #475569;
+
   --beacon-font-family: Haffer, Arial, sans-serif;
 
-  --beacon-color-action: #2563eb;
-  --beacon-color-action-hover: #1d4ed8;
-  --beacon-color-accent-text: #2563eb;
+  --beacon-color-action: var(--brand);
+  --beacon-color-action-hover: var(--brand-strong);
+  --beacon-color-accent-text: var(--brand);
   --beacon-color-text-primary: #111111;
   --beacon-color-text-body: #444444;
   --beacon-color-text-secondary: #737373;
   --beacon-color-surface-primary: #ffffff;
   --beacon-color-surface-nested: #ffffff;
-  --beacon-color-border-primary: rgb(37 99 235 / 0.25);
-  --beacon-color-border-nested: rgb(37 99 235 / 0.16);
+  --beacon-color-border-primary: color-mix(in srgb, var(--brand) 25%, transparent);
+  --beacon-color-border-nested: color-mix(in srgb, var(--brand) 16%, transparent);
 
   --beacon-radius-primary-card: 24px;
   --beacon-radius-nested-card: 18px;
@@ -45,7 +65,8 @@
 }
 
 .dark {
-  --beacon-color-accent-text: #60a5fa;
+  --status-normal: #cbd5e1;
+  --beacon-color-accent-text: var(--brand-bright);
   --beacon-color-text-primary: #f3f4f6;
   --beacon-color-text-body: #d1d5db;
   --beacon-color-text-secondary: #9ca3af;

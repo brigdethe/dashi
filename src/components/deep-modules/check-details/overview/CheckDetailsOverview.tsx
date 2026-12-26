@@ -1,8 +1,7 @@
 import type { CheckDetailsOverviewData } from './types';
 import { checkDetailsOverviewData } from './overviewData';
 import { PLACEHOLDER_NOTE_ID } from './OverviewPrimitives';
-import { EmployeeProfileSection } from './IdentityDetailsSections';
-import { PerformanceOverviewSection } from './SkillsPerformanceSections';
+import { EmployeeProfileSection, GuestHeading } from './IdentityDetailsSections';
 import { DocumentsSection, HoursLoggedSection } from './HoursDocumentsSections';
 import {
   AttendanceSection,
@@ -29,6 +28,25 @@ export function CheckDetailsOverview({
         This is a preview action. It does not navigate, download files, or change the guest’s record.
       </p>
 
+      <GuestHeading employee={data.employee} />
+
+      <div className="overview-grid overview-grid--pair">
+        <HoursLoggedSection periods={data.hoursPeriods} />
+        <PayrollSummarySection payroll={data.payroll} />
+      </div>
+
+      <div className="overview-profile-layout">
+        <div className="overview-profile-layout__primary">
+          <AttendanceSection attendance={data.attendance} />
+        </div>
+        <div className="overview-profile-layout__secondary">
+          <DocumentsSection
+            documents={data.documents}
+            overflowCount={data.documentOverflowCount}
+          />
+        </div>
+      </div>
+
       <div className="overview-profile-layout">
         <div className="overview-profile-layout__primary">
           <EmployeeProfileSection
@@ -38,25 +56,11 @@ export function CheckDetailsOverview({
           />
         </div>
         <div className="overview-profile-layout__secondary">
-          <DocumentsSection
-            documents={data.documents}
-            overflowCount={data.documentOverflowCount}
-          />
           <MissingInformationSection
             summary={data.completion}
             onOpenMyDetails={onOpenMyDetails}
           />
         </div>
-      </div>
-
-      <div className="overview-grid overview-grid--pair">
-        <PerformanceOverviewSection emptyState={data.performanceEmptyState} />
-        <HoursLoggedSection periods={data.hoursPeriods} />
-      </div>
-
-      <div className="overview-grid overview-grid--attendance-payroll">
-        <AttendanceSection attendance={data.attendance} />
-        <PayrollSummarySection payroll={data.payroll} />
       </div>
     </div>
   );

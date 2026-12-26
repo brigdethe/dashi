@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import {
   DeepModuleButton,
-  DeepModuleCard,
+  DeepModuleSection,
   DeepModuleLayout,
   DeepModulePane,
   DeepModuleTable,
@@ -57,7 +57,7 @@ export function ContinueJoiningModule({
     <DeepModuleLayout className="continue-joining-split" aria-label="Check in a guest">
       <DeepModulePane variant="primary" className="continue-joining-pane continue-joining-pane--primary">
         <div className="deep-module-scroll-content thin-scrollbar continue-joining__scroll">
-          <DeepModuleCard
+          <DeepModuleSection
             id="joining-next-step"
             title="Next step"
             action={
@@ -75,7 +75,7 @@ export function ContinueJoiningModule({
           >
             {data.nextAction ? (
               <div className="space-y-2.5 text-[12.5px]">
-                <div className="border-b border-[#2563EB]/10 pb-2 dark:border-white/10">
+                <div className="border-b border-[var(--brand)]/10 pb-2 dark:border-white/10">
                   <h3 className="font-[550] text-[#111111] dark:text-[#F3F4F6] text-[13px] leading-snug">
                     {data.nextAction.title}
                   </h3>
@@ -83,7 +83,7 @@ export function ContinueJoiningModule({
                     {data.nextAction.description}
                   </p>
                 </div>
-                <div className="flex items-center justify-between border-b border-[#2563EB]/10 pb-2 dark:border-white/10">
+                <div className="flex items-center justify-between border-b border-[var(--brand)]/10 pb-2 dark:border-white/10">
                   <span className="text-[#555555] dark:text-[#9CA3AF]">Due</span>
                   <span className="font-[550] text-[#111111] dark:text-[#F3F4F6]">
                     {formatNumericDate(data.nextAction.dueAt)}
@@ -94,7 +94,7 @@ export function ContinueJoiningModule({
                   <span
                     className={`font-[550] ${
                       data.nextAction.blocking
-                        ? 'text-[#2563EB] dark:text-[#60A5FA]'
+                        ? 'text-[var(--brand)] dark:text-[var(--brand-bright)]'
                         : 'text-[#737373] dark:text-[#9CA3AF]'
                     }`}
                   >
@@ -107,7 +107,7 @@ export function ContinueJoiningModule({
             ) : (
               <p className="text-[12.5px] text-[#737373] dark:text-[#9CA3AF]">Nothing left to do.</p>
             )}
-          </DeepModuleCard>
+          </DeepModuleSection>
 
           {data.firstDay ? (
             <section className="joining-first-day-section" aria-labelledby="joining-first-day-title">

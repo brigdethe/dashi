@@ -8,7 +8,7 @@ import {
 } from './skillLineSeries';
 import type { SkillAssessment } from './types';
 
-const SERIES_COLORS = ['#2563EB', '#F97316', '#10B981', '#E11D48', '#8B5CF6', '#06B6D4'];
+const SERIES_COLORS = ['var(--brand)', '#F97316', '#8B5CF6', '#E11D48', '#64748B', '#06B6D4'];
 const WIDTH = 620;
 const HEIGHT = 150;
 const PADDING = { top: 8, right: 10, bottom: 22, left: 28 };

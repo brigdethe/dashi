@@ -7,7 +7,7 @@ export const GrossVolumeCard: React.FC = () => {
 
   return (
     <div
-      className="w-full h-full bg-white rounded-[24px] border border-[#2563EB]/25 p-3.5 sm:p-4 flex flex-col shadow-[0_8px_28px_-6px_rgba(15,23,42,0.12),0_2px_8px_rgba(15,23,42,0.04)]"
+      className="w-full h-full bg-white rounded-[24px] border border-[var(--brand)]/25 p-3.5 sm:p-4 flex flex-col shadow-[0_8px_28px_-6px_rgba(15,23,42,0.12),0_2px_8px_rgba(15,23,42,0.04)]"
       id="card-gross-volume"
     >
       {/* Header & KPI */}

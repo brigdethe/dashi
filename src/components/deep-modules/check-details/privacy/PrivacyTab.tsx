@@ -22,7 +22,7 @@ import type {
 } from './privacyTypes';
 import {
   DeepModuleButton,
-  DeepModuleCard,
+  DeepModuleSection,
   DeepModuleLayout,
   DeepModuleField,
   DeepModuleInput,
@@ -161,7 +161,7 @@ export function PrivacyTab({
 
         <div className="deep-module-scroll-content thin-scrollbar privacy-tab__aside-content">
           {/* Subview Nav Card */}
-          <DeepModuleCard id="privacy-sections-nav" title="Privacy sections">
+          <DeepModuleSection id="privacy-sections-nav" title="Privacy sections">
             <nav
               className="privacy-subview-nav flex flex-col gap-1"
               aria-label="Privacy subviews"
@@ -192,20 +192,20 @@ export function PrivacyTab({
                 );
               })}
             </nav>
-          </DeepModuleCard>
+          </DeepModuleSection>
 
           {/* Privacy Metrics */}
-          <DeepModuleCard id="privacy-metrics-summary" title="At a glance">
+          <DeepModuleSection id="privacy-metrics-summary" title="At a glance">
             <div className="space-y-2 text-[12px]">
-              <div className="flex items-center justify-between border-b border-[#2563EB]/10 pb-1.5 dark:border-white/10">
+              <div className="flex items-center justify-between border-b border-[var(--brand)]/10 pb-1.5 dark:border-white/10">
                 <span className="text-[#555555] dark:text-[#9CA3AF]">Kinds of details kept</span>
                 <span className="font-semibold text-[#111111] dark:text-[#F3F4F6]">
                   {DATA_PURPOSES.length}
                 </span>
               </div>
-              <div className="flex items-center justify-between border-b border-[#2563EB]/10 pb-1.5 dark:border-white/10">
+              <div className="flex items-center justify-between border-b border-[var(--brand)]/10 pb-1.5 dark:border-white/10">
                 <span className="text-[#555555] dark:text-[#9CA3AF]">Times opened</span>
-                <span className="font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+                <span className="font-semibold text-[var(--brand)] dark:text-[var(--brand-bright)]">
                   {sensitiveReads}
                 </span>
               </div>
@@ -216,13 +216,13 @@ export function PrivacyTab({
                 </span>
               </div>
             </div>
-          </DeepModuleCard>
+          </DeepModuleSection>
 
           {/* Act 843 Legal Compliance Notice - Compact Plain Text */}
           <div id="privacy-act843-notice" className="px-1 text-[11px] leading-relaxed text-[#737373] dark:text-[#9CA3AF]">
             <h3 id="privacy-act843-notice-title" className="sr-only">Data protection</h3>
             <p>
-              Guest details are covered by the Ghana Data Protection Act 2012 (Act 843) and the Data Protection Commission (<span className="text-[#2563EB] dark:text-[#60A5FA]">dataprotection.org.gh</span>).
+              Guest details are covered by the Ghana Data Protection Act 2012 (Act 843) and the Data Protection Commission (<span className="text-[var(--brand)] dark:text-[var(--brand-bright)]">dataprotection.org.gh</span>).
             </p>
           </div>
         </div>
@@ -614,7 +614,7 @@ export function PrivacyTab({
           {/* 2. What we do not collect */}
           {subView === 'What we do not collect' ? (
             <div className="space-y-4">
-              <div className="flex items-start gap-2 border-b border-[#2563EB]/10 pb-3 dark:border-white/10">
+              <div className="flex items-start gap-2 border-b border-[var(--brand)]/10 pb-3 dark:border-white/10">
                 <ShieldCheck
                   className="mt-0.5 h-4 w-4 shrink-0 text-[#111111] dark:text-[#F3F4F6]"
                   strokeWidth={2}
@@ -757,7 +757,7 @@ export function PrivacyTab({
                             <button
                               type="button"
                               onClick={() => handleRequestLetter(tpl.code)}
-                              className="inline-block text-[12px] font-semibold text-[#2563EB] hover:underline dark:text-[#60A5FA]"
+                              className="inline-block text-[12px] font-semibold text-[var(--brand)] hover:underline dark:text-[var(--brand-bright)]"
                             >
                               Send
                             </button>
@@ -861,14 +861,14 @@ export function PrivacyTab({
                             <span
                               className={`inline-flex items-center gap-1.5 text-[11.5px] font-medium ${
                                 event.outcome === 'viewed'
-                                  ? 'text-[#2563EB] dark:text-[#60A5FA]'
+                                  ? 'text-[var(--brand)] dark:text-[var(--brand-bright)]'
                                   : 'text-[#DC2626] dark:text-[#F87171]'
                               }`}
                             >
                               <span
                                 className={`h-1.5 w-1.5 rounded-full ${
                                   event.outcome === 'viewed'
-                                    ? 'bg-[#2563EB] dark:bg-[#60A5FA]'
+                                    ? 'bg-[var(--brand)] dark:bg-[var(--brand-bright)]'
                                     : 'bg-[#DC2626]'
                                 }`}
                               />
@@ -924,7 +924,7 @@ export function PrivacyTab({
                     <p className="text-[11.5px] leading-relaxed text-[#555555] dark:text-[#9CA3AF]">
                       A guest can ask to see what the hotel holds, or have it printed.
                     </p>
-                    <p className="text-[11px] font-medium text-[#2563EB] dark:text-[#60A5FA]">
+                    <p className="text-[11px] font-medium text-[var(--brand)] dark:text-[var(--brand-bright)]">
                       Print from this record
                     </p>
                   </div>
@@ -1124,7 +1124,7 @@ export function PrivacyTab({
                     <p className="text-[11.5px] leading-relaxed text-[#555555] dark:text-[#9CA3AF]">
                       The Ghana Data Protection Act 2012 (Act 843). A guest who is not happy with an answer
                       can contact the Data Protection Commission at{' '}
-                      <span className="font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+                      <span className="font-semibold text-[var(--brand)] dark:text-[var(--brand-bright)]">
                         dataprotection.org.gh
                       </span>
                       .

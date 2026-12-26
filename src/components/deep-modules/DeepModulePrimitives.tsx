@@ -43,35 +43,34 @@ export function DeepModulePane({
   );
 }
 
-export interface DeepModuleCardProps {
+export interface DeepModuleSectionProps {
   id: string;
   title: string;
   action?: ReactNode;
   children: ReactNode;
   className?: string;
   hideHeader?: boolean;
-  variant?: 'nested' | 'primary';
 }
 
-export function DeepModuleCard({
+/** A heading with its contents. It is part of the page, not a box on top of it. */
+export function DeepModuleSection({
   id,
   title,
   action,
   children,
   className,
   hideHeader = false,
-  variant = 'nested',
-}: DeepModuleCardProps) {
+}: DeepModuleSectionProps) {
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className={classes('deep-module-card', `deep-module-card--${variant}`, 'overview-card', className)}
+      className={classes('deep-module-section', 'overview-card', className)}
     >
       {hideHeader ? (
         <h2 id={`${id}-title`} className="sr-only">{title}</h2>
       ) : (
-        <div className="deep-module-card__header overview-card__header">
-          <h2 id={`${id}-title`} className="deep-module-card__title overview-card__title">{title}</h2>
+        <div className="deep-module-section__header overview-card__header">
+          <h2 id={`${id}-title`} className="deep-module-section__title overview-card__title">{title}</h2>
           {action}
         </div>
       )}

@@ -24,15 +24,15 @@ test('renders each Stays module with its records', () => {
     const markup = renderToStaticMarkup(createElement(Component));
     assert.match(markup, new RegExp(heading));
     assert.match(markup, /<table/);
-    assert.doesNotMatch(markup, /rounded-full/);
+    // Only the Timeline / List switch uses pills.
+    if (Component !== RecruitmentModule) assert.doesNotMatch(markup, /rounded-full/);
   }
 });
 
-test('keeps Stays tables outside cards', () => {
+test('uses plain sections, never cards', () => {
   for (const [Component] of modules) {
     const markup = renderToStaticMarkup(createElement(Component));
-    const cards = markup.match(/<section[^>]*deep-module-card[\s\S]*?<\/section>/g) ?? [];
-    for (const card of cards) assert.doesNotMatch(card, /<table/);
+    assert.doesNotMatch(markup, /deep-module-card|beacon-(primary|nested)-card/);
   }
 });
 
@@ -41,7 +41,7 @@ test('shows the hotel’s guests', () => {
   const recruitment = renderToStaticMarkup(createElement(RecruitmentModule));
   const onboarding = renderToStaticMarkup(createElement(OnboardingAdminModule));
   assert.match(people, /Efua Nyarko/);
-  assert.match(recruitment, /Maame Serwaa/);
+  assert.match(recruitment, /Room 202: Maame Serwaa, 30 Dec to 1 Jan, pending/);
   assert.match(onboarding, /Kofi Larbi/);
 });
 

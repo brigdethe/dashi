@@ -3,7 +3,37 @@ import type {
   PastStay,
   PersonalDetail,
 } from './types';
-import { DeepModuleCard } from '../../DeepModulePrimitives';
+import { DeepModuleSection } from '../../DeepModulePrimitives';
+
+/** Whose record this is. */
+export function GuestHeading({ employee }: { employee: OverviewEmployee }) {
+  return (
+   <div className="overview-profile-summary flex min-w-0 flex-row-reverse items-center justify-end gap-3">
+     <div className="min-w-0">
+       <p className="text-lg font-semibold tracking-[-0.02em] text-[#111111] dark:text-[#F9FAFB]">
+         {employee.name}
+       </p>
+       <p className="beacon-type-supporting mt-0.5 text-[#5F6368] dark:text-[#AEB6C3]">
+         {employee.role} · {employee.department}
+       </p>
+       <div className="beacon-type-metadata overview-profile-meta mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+         <span className="font-semibold text-[#222222] dark:text-[#F3F4F6]">
+           {employee.employeeNumber}
+         </span>
+         <span className="inline-flex items-center gap-1.5 font-medium text-[#16794A] dark:text-[#86EFAC]">
+           {employee.status}
+           <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+         </span>
+       </div>
+     </div>
+     <img
+       src={employee.avatarUrl}
+       alt=""
+       className="h-11 w-11 shrink-0 rounded-full object-cover"
+     />
+   </div>
+  );
+}
 
 export function EmployeeProfileSection({
   employee,
@@ -34,38 +64,11 @@ export function EmployeeProfileSection({
   ];
 
   return (
-    <DeepModuleCard
+    <DeepModuleSection
       id="employee-profile"
-      title="Guest profile"
-      className="overview-card--feature"
-      hideHeader
+      title="Stay details"
     >
-      <div className="overview-profile-summary flex min-w-0 items-center justify-between gap-4">
-        <div className="min-w-0">
-          <p className="text-lg font-semibold tracking-[-0.02em] text-[#111111] dark:text-[#F9FAFB]">
-            {employee.name}
-          </p>
-          <p className="beacon-type-supporting mt-0.5 text-[#5F6368] dark:text-[#AEB6C3]">
-            {employee.role} · {employee.department}
-          </p>
-          <div className="beacon-type-metadata overview-profile-meta mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-semibold text-[#222222] dark:text-[#F3F4F6]">
-              {employee.employeeNumber}
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#16794A] dark:text-[#86EFAC]">
-              {employee.status}
-              <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-            </span>
-          </div>
-        </div>
-        <img
-          src={employee.avatarUrl}
-          alt=""
-          className="h-11 w-11 shrink-0 rounded-full object-cover"
-        />
-      </div>
-
-      <dl className="overview-profile-facts mt-4 divide-y divide-[#D1D5DB] dark:divide-white/20">
+      <dl className="overview-profile-facts divide-y divide-[#D1D5DB] dark:divide-white/20">
         {profileFacts.map(({ id, label, value, isMissing }) => (
           <div key={id} className="beacon-type-primary-content grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-2.5">
             <dt className="text-[#737373] dark:text-[#9CA3AF]">{label}</dt>
@@ -106,6 +109,6 @@ export function EmployeeProfileSection({
           </dd>
         </div>
       </dl>
-    </DeepModuleCard>
+    </DeepModuleSection>
   );
 }

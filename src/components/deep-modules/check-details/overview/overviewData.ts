@@ -18,9 +18,9 @@ const decemberDays: AttendanceDay[] = Array.from({ length: 31 }, (_, index) => (
 const nightsWith = (status: AttendanceStatus) =>
   decemberDays.filter((day) => day.status === status).length;
 
-/** The guest's initials, drawn in the app's own blues. */
+/** The guest's initials, drawn in the app's own colours. */
 const initialsPicture = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88"><rect width="88" height="88" fill="#DBEAFE"/><text x="44" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="600" fill="#2563EB">EN</text></svg>',
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88"><rect width="88" height="88" fill="#d9ebe5"/><text x="44" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="600" fill="#0e7c5a">EN</text></svg>',
 )}`;
 
 export const checkDetailsOverviewData: CheckDetailsOverviewData = {
@@ -86,7 +86,8 @@ export const checkDetailsOverviewData: CheckDetailsOverviewData = {
       { id: 'water', label: '3 Water 500ml', value: '15.00' },
       { id: 'deposit', label: 'Deposit paid by MoMo', value: '-450.00' },
     ],
-    stillOwes: '945.00',
+    paid: 450,
+    owes: 945,
   },
   myDetails: {
     intro: 'Check changes against the guest’s ID before saving them.',

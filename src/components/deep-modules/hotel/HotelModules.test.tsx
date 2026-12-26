@@ -11,10 +11,9 @@ test('renders the four hotel-only panels with their records', () => {
   assert.match(renderToStaticMarkup(createElement(DiscountsModule)), /No discount codes yet\./);
 });
 
-test('never nests a table inside a card', () => {
+test('uses plain sections, never cards', () => {
   for (const Component of [BookingsToCheckModule, DiscountsModule, MinibarModule, ShiftNotesModule]) {
     const markup = renderToStaticMarkup(createElement(Component));
-    const cards = markup.match(/<section[^>]*deep-module-card[\s\S]*?<\/section>/g) ?? [];
-    for (const card of cards) assert.doesNotMatch(card, /<table/);
+    assert.doesNotMatch(markup, /deep-module-card|beacon-(primary|nested)-card/);
   }
 });

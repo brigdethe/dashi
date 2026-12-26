@@ -16,13 +16,13 @@ import {
 
 const modules = [
   [BenefitsModule, 'All stock'],
-  [ExitModule, 'Next to leave'],
+  [ExitModule, 'Room check for Akua Agyeman'],
   [CareerOpportunitiesModule, 'Free tonight'],
   [CareerSuccessionModule, 'Items found'],
-  [LearningGrowthModule, 'Being cleaned now'],
+  [LearningGrowthModule, 'Cleaning room 303 now'],
   [AssetsAccessModule, 'Repairs'],
   [HelpRequestsModule, 'Guest requests'],
-  [PerformanceModule, 'Do this first'],
+  [PerformanceModule, 'All tasks'],
   [CompanyHubModule, 'Hotel details'],
 ] as const;
 
@@ -38,13 +38,12 @@ test('keeps recurring records in unframed tables', () => {
   const markup = renderToStaticMarkup(createElement(LearningGrowthModule));
   assert.equal((markup.match(/<table/g) ?? []).length, 2);
   assert.match(markup, /Change bed linen/);
-  assert.match(markup, /Next to clean/);
+  assert.match(markup, /Rooms to clean/);
 });
 
-test('never nests a table inside a card', () => {
+test('uses plain sections, never cards', () => {
   for (const [Component] of modules) {
     const markup = renderToStaticMarkup(createElement(Component));
-    const cards = markup.match(/<section[^>]*deep-module-card[\s\S]*?<\/section>/g) ?? [];
-    for (const card of cards) assert.doesNotMatch(card, /<table/);
+    assert.doesNotMatch(markup, /deep-module-card|beacon-(primary|nested)-card/);
   }
 });

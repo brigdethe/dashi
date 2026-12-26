@@ -20,7 +20,7 @@ const TAB_CONFIG = {
     label: 'Taken',
     peakLabel: 'Peak',
     data: ROOMS_TAKEN_DATA,
-    graphColor: '#2563EB',
+    graphColor: 'var(--brand)',
     formatValue: (value: number) => `${Math.round(value)} ${Math.round(value) === 1 ? 'room taken' : 'rooms taken'}`,
   },
   free: {
@@ -28,7 +28,7 @@ const TAB_CONFIG = {
     label: 'Free',
     peakLabel: 'Peak',
     data: ROOMS_FREE_DATA,
-    graphColor: '#15B83D',
+    graphColor: 'var(--brand-lively)',
     formatValue: (value: number) => `${Math.round(value)} ${Math.round(value) === 1 ? 'room free' : 'rooms free'}`,
   },
 };
@@ -57,7 +57,7 @@ export const ActivityMetricCard: React.FC<ActivityMetricCardProps> = ({ compact 
           <div
             role="tablist"
             aria-label="Rooms by night"
-            className="relative inline-flex items-center rounded-full border border-[#2563EB]/30 bg-[#F4F4F2] p-0.5 dark:border-white/10 dark:bg-[#1F2937]"
+            className="relative inline-flex items-center rounded-full border border-[var(--brand)]/30 bg-[#F4F4F2] p-0.5 dark:border-white/10 dark:bg-[#1F2937]"
           >
             {(Object.keys(TAB_CONFIG) as MetricTab[]).map((key) => {
               const isActive = activeTab === key;

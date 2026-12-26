@@ -234,7 +234,7 @@ export const ZentraAssistantTrigger: React.FC<
             onActivate?.();
           }}
           aria-label="Open assistant"
-          className={`zentra-bloub-trigger relative grid size-[60px] place-items-center rounded-full shadow-[0_24px_60px_-12px_rgba(10,10,12,0.28),0_6px_16px_-8px_rgba(10,10,12,0.2)] outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:ring-offset-white active:cursor-grabbing ${dragging ? 'is-dragging' : ''}`}
+          className={`zentra-bloub-trigger relative grid size-[60px] place-items-center rounded-full shadow-[0_24px_60px_-12px_rgba(10,10,12,0.28),0_6px_16px_-8px_rgba(10,10,12,0.2)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-white active:cursor-grabbing ${dragging ? 'is-dragging' : ''}`}
           style={{ cursor: dragging ? 'grabbing' : 'grab' }}
         >
           <ZentraAssistantFace size={ASSISTANT_SIZE} />

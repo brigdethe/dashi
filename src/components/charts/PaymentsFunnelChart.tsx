@@ -103,9 +103,9 @@ export const PaymentsFunnelChart: React.FC<PaymentsFunnelChartProps> = ({
               {/* 3D Capsule Step Pill Cap underneath metric */}
               <div className={`${compact ? 'mt-1' : 'mt-1.5'} flex items-center justify-start`}>
                 {isSelected ? (
-                  <div className={`${compact ? 'w-6' : 'w-8'} h-[5px] rounded-full bg-[#2563EB] shadow-[0_0_8px_rgba(37,99,235,0.6)]`} />
+                  <div className={`${compact ? 'w-6' : 'w-8'} h-[5px] rounded-full bg-[var(--brand)] shadow-[0_0_8px_color-mix(in_srgb,var(--brand)_60%,transparent)]`} />
                 ) : (
-                  <div className={`${compact ? 'w-6' : 'w-8'} h-[5px] rounded-full bg-white border border-[#2563EB]/40 shadow-2xs group-hover:border-[#2563EB]/80 transition-colors`} />
+                  <div className={`${compact ? 'w-6' : 'w-8'} h-[5px] rounded-full bg-white border border-[var(--brand)]/40 shadow-2xs group-hover:border-[var(--brand)]/80 transition-colors`} />
                 )}
               </div>
             </div>
@@ -129,7 +129,7 @@ export const PaymentsFunnelChart: React.FC<PaymentsFunnelChartProps> = ({
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(45)"
             >
-              <rect width="9" height="9" fill="#2563EB" fillOpacity="0.92" />
+              <rect width="9" height="9" fill="var(--brand)" fillOpacity="0.92" />
               <line
                 x1="0"
                 y1="0"
@@ -160,29 +160,29 @@ export const PaymentsFunnelChart: React.FC<PaymentsFunnelChartProps> = ({
 
             {/* Solid Royal Blue Gradient for Successful Payments 3D block */}
             <linearGradient id="solid-blue-front" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#2563EB" stopOpacity="1" />
-              <stop offset="45%" stopColor="#1D4ED8" stopOpacity="0.98" />
-              <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.75" />
+              <stop offset="0%" stopColor="var(--brand)" stopOpacity="1" />
+              <stop offset="45%" stopColor="var(--brand-strong)" stopOpacity="0.98" />
+              <stop offset="100%" stopColor="var(--brand-lively)" stopOpacity="0.75" />
             </linearGradient>
 
             {/* 3D Right Side Extruded Wall Gradients */}
             <linearGradient id="side-wall-striped" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.7" />
-              <stop offset="60%" stopColor="#BFDBFE" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0.15" />
+              <stop offset="0%" stopColor="var(--brand-mid)" stopOpacity="0.7" />
+              <stop offset="60%" stopColor="var(--brand-soft)" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="var(--brand-pale)" stopOpacity="0.15" />
             </linearGradient>
 
             <linearGradient id="side-wall-solid" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#1E40AF" stopOpacity="0.9" />
-              <stop offset="60%" stopColor="#172554" stopOpacity="0.75" />
-              <stop offset="100%" stopColor="#1E3A8A" stopOpacity="0.5" />
+              <stop offset="60%" stopColor="var(--brand-ink)" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="var(--brand-deep)" stopOpacity="0.5" />
             </linearGradient>
 
             {/* Top Bevel Highlight for 3D Steps */}
             <linearGradient id="top-bevel-highlight" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.95" />
+              <stop offset="0%" stopColor="var(--brand-mid)" stopOpacity="0.95" />
               <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#60A5FA" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="var(--brand-bright)" stopOpacity="0.95" />
             </linearGradient>
 
             {/* Soft Ambient Glow Filter */}
@@ -308,7 +308,7 @@ export const PaymentsFunnelChart: React.FC<PaymentsFunnelChartProps> = ({
                     {/* Sloped Edge Highlight */}
                     <path
                       d={`M ${x1} ${yTop} L ${nextX0 - 4} ${nextYTop}`}
-                      stroke="#60A5FA"
+                      stroke="var(--brand-bright)"
                       strokeWidth="2.5"
                       strokeOpacity="0.85"
                     />
@@ -319,7 +319,7 @@ export const PaymentsFunnelChart: React.FC<PaymentsFunnelChartProps> = ({
                       y1={yTop}
                       x2={x1}
                       y2={yBottom}
-                      stroke="#1E3A8A"
+                      stroke="var(--brand-deep)"
                       strokeWidth="1.5"
                       strokeOpacity="0.6"
                     />
@@ -345,7 +345,7 @@ export const PaymentsFunnelChart: React.FC<PaymentsFunnelChartProps> = ({
                     {/* Top Plateau Crisp Blue Stroke */}
                     <path
                       d={`M ${x0} ${yTop} L ${x1} ${yTop}`}
-                      stroke="#2563EB"
+                      stroke="var(--brand)"
                       strokeWidth="2.5"
                       strokeLinecap="round"
                     />
@@ -353,7 +353,7 @@ export const PaymentsFunnelChart: React.FC<PaymentsFunnelChartProps> = ({
                     {/* Sloped Edge Connecting Stroke */}
                     <path
                       d={`M ${x1} ${yTop} L ${nextX0 - 4} ${nextYTop}`}
-                      stroke="#3B82F6"
+                      stroke="var(--brand-lively)"
                       strokeWidth="1.8"
                       strokeOpacity="0.75"
                     />
@@ -364,7 +364,7 @@ export const PaymentsFunnelChart: React.FC<PaymentsFunnelChartProps> = ({
                       y1={yTop}
                       x2={x1}
                       y2={yBottom}
-                      stroke="#93C5FD"
+                      stroke="var(--brand-mid)"
                       strokeWidth="1"
                       strokeOpacity="0.4"
                     />
@@ -395,7 +395,7 @@ export const PaymentsFunnelChart: React.FC<PaymentsFunnelChartProps> = ({
               transform: 'translate(-50%, -100%)',
             }}
           >
-            <div className={`${compact ? 'px-2 py-1 text-[10.5px]' : 'px-3 py-1 text-[11.5px]'} bg-white/95 backdrop-blur-md rounded-full shadow-[0_4px_16px_rgba(0,0,0,0.12),0_1px_3px_rgba(0,0,0,0.06)] border border-[#2563EB]/35 flex items-center gap-1.5 whitespace-nowrap text-[#444444] animate-in fade-in zoom-in-95 duration-150`}>
+            <div className={`${compact ? 'px-2 py-1 text-[10.5px]' : 'px-3 py-1 text-[11.5px]'} bg-white/95 backdrop-blur-md rounded-full shadow-[0_4px_16px_rgba(0,0,0,0.12),0_1px_3px_rgba(0,0,0,0.06)] border border-[var(--brand)]/35 flex items-center gap-1.5 whitespace-nowrap text-[#444444] animate-in fade-in zoom-in-95 duration-150`}>
               {formatTooltip ? (
                 formatTooltip(activeStage)
               ) : (

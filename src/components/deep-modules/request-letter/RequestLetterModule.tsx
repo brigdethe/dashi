@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   DeepModuleButton,
-  DeepModuleCard,
+  DeepModuleSection,
   DeepModuleField,
   DeepModuleInput,
   DeepModuleSelect,
@@ -29,7 +29,7 @@ export function RequestLetterModule({ data = REQUEST_LETTER_DATA, onRequest, onO
 
   return (
     <div className="request-letter">
-      <DeepModuleCard id="letter-request" title="New message" variant="primary">
+      <DeepModuleSection id="letter-request" title="New message">
         <p className="request-letter__intro">Pick a message. It fills in the guest’s name, room, dates, and amounts from the booking.</p>
         <div className="request-letter__form">
           <DeepModuleField id="letter-template" label="Message">
@@ -45,7 +45,7 @@ export function RequestLetterModule({ data = REQUEST_LETTER_DATA, onRequest, onO
           </DeepModuleField>
           <div className="request-letter__submit"><DeepModuleButton variant="text" className="request-letter__link" disabled={!canRequest} onClick={request}>Send message</DeepModuleButton><span>{selected?.selfService ? 'Sent straight away' : 'A manager checks it first'}</span></div>
         </div>
-      </DeepModuleCard>
+      </DeepModuleSection>
 
       <section className="letter-section" aria-labelledby="letter-templates-title">
         <h2 id="letter-templates-title">Messages you can send</h2>

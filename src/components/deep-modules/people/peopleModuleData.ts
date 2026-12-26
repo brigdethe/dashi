@@ -9,6 +9,9 @@ export const PEOPLE_DIRECTORY = [
   { id: 'g-08', name: 'Kofi Larbi', phone: '024 000 0011', room: '305', type: 'Master', arrived: 'Not yet', status: 'Arriving today' },
 ];
 
+/** The sample hotel's clock. */
+export const HOTEL_NOW = '2026-12-25T19:00';
+
 export const RECRUITMENT_DATA = {
   totalBookings: 14,
   stages: { pending: 7, confirmed: 2, checkedIn: 5 },
@@ -18,20 +21,20 @@ export const RECRUITMENT_DATA = {
     { id: 'master', name: 'Master', rooms: '301 to 305', count: 5, freeTonight: 1, price: 'GH₵450.00' },
   ],
   bookings: [
-    { id: 'b-01', name: 'Akua Agyeman', room: '103', dates: '23 to 25 Dec', stage: 'Checked in', source: 'Front desk' },
-    { id: 'b-02', name: 'Kwame Boakye', room: '102', dates: '24 to 26 Dec', stage: 'Checked in', source: 'Walk-in' },
-    { id: 'b-03', name: 'Efua Nyarko', room: '301', dates: '24 to 27 Dec', stage: 'Checked in', source: 'Front desk' },
-    { id: 'b-04', name: 'Kojo Tetteh', room: '302', dates: '25 to 26 Dec', stage: 'Checked in', source: 'Walk-in' },
-    { id: 'b-05', name: 'Yaw Amponsah', room: '202', dates: '25 to 28 Dec', stage: 'Checked in', source: 'Front desk' },
-    { id: 'b-06', name: 'Abena Owusu', room: '101', dates: '25 to 26 Dec', stage: 'Confirmed', source: 'Front desk' },
-    { id: 'b-07', name: 'Adwoa Baidoo', room: '201', dates: '25 to 27 Dec', stage: 'Confirmed', source: 'Front desk' },
-    { id: 'b-08', name: 'Kofi Larbi', room: '305', dates: '25 to 26 Dec', stage: 'Pending', source: 'Front desk' },
-    { id: 'b-09', name: 'Ama Konadu', room: '203', dates: '26 to 28 Dec', stage: 'Pending', source: 'Front desk' },
-    { id: 'b-10', name: 'Kwabena Darkwa', room: '304', dates: '27 to 29 Dec', stage: 'Pending', source: 'Front desk' },
-    { id: 'b-11', name: 'Esi Mensima', room: '102', dates: '28 to 30 Dec', stage: 'Pending', source: 'Front desk' },
-    { id: 'b-12', name: 'Ama Konadu', room: '201', dates: '29 to 30 Dec', stage: 'Pending', source: 'Website' },
-    { id: 'b-13', name: 'Selorm Agbeko', room: '303', dates: '29 to 31 Dec', stage: 'Pending', source: 'Front desk' },
-    { id: 'b-14', name: 'Maame Serwaa', room: '202', dates: '30 Dec to 1 Jan', stage: 'Pending', source: 'Front desk' },
+    { id: 'b-01', name: 'Akua Agyeman', room: '103', dates: '23 to 25 Dec', start: '2026-12-23', nights: 2, stage: 'Checked in', source: 'Front desk' },
+    { id: 'b-02', name: 'Kwame Boakye', room: '102', dates: '24 to 26 Dec', start: '2026-12-24', nights: 2, stage: 'Checked in', source: 'Walk-in' },
+    { id: 'b-03', name: 'Efua Nyarko', room: '301', dates: '24 to 27 Dec', start: '2026-12-24', nights: 3, stage: 'Checked in', source: 'Front desk' },
+    { id: 'b-04', name: 'Kojo Tetteh', room: '302', dates: '25 to 26 Dec', start: '2026-12-25', nights: 1, stage: 'Checked in', source: 'Walk-in' },
+    { id: 'b-05', name: 'Yaw Amponsah', room: '202', dates: '25 to 28 Dec', start: '2026-12-25', nights: 3, stage: 'Checked in', source: 'Front desk' },
+    { id: 'b-06', name: 'Abena Owusu', room: '101', dates: '25 to 26 Dec', start: '2026-12-25', nights: 1, stage: 'Confirmed', source: 'Front desk' },
+    { id: 'b-07', name: 'Adwoa Baidoo', room: '201', dates: '25 to 27 Dec', start: '2026-12-25', nights: 2, stage: 'Confirmed', source: 'Front desk' },
+    { id: 'b-08', name: 'Kofi Larbi', room: '305', dates: '25 to 26 Dec', start: '2026-12-25', nights: 1, stage: 'Pending', source: 'Front desk' },
+    { id: 'b-09', name: 'Ama Konadu', room: '203', dates: '26 to 28 Dec', start: '2026-12-26', nights: 2, stage: 'Pending', source: 'Front desk' },
+    { id: 'b-10', name: 'Kwabena Darkwa', room: '304', dates: '27 to 29 Dec', start: '2026-12-27', nights: 2, stage: 'Pending', source: 'Front desk' },
+    { id: 'b-11', name: 'Esi Mensima', room: '102', dates: '28 to 30 Dec', start: '2026-12-28', nights: 2, stage: 'Pending', source: 'Front desk' },
+    { id: 'b-12', name: 'Ama Konadu', room: '201', dates: '29 to 30 Dec', start: '2026-12-29', nights: 1, stage: 'Pending', source: 'Website' },
+    { id: 'b-13', name: 'Selorm Agbeko', room: '303', dates: '29 to 31 Dec', start: '2026-12-29', nights: 2, stage: 'Pending', source: 'Front desk' },
+    { id: 'b-14', name: 'Maame Serwaa', room: '202', dates: '30 Dec to 1 Jan', start: '2026-12-30', nights: 2, stage: 'Pending', source: 'Front desk' },
   ],
 };
 

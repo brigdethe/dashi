@@ -1,5 +1,6 @@
 import type { CheckDetailsOverviewData } from './types';
-import { DeepModuleCard } from '../../DeepModulePrimitives';
+import { PaidGauge } from '../../../charts/hotel/PaidGauge';
+import { DeepModuleSection } from '../../DeepModulePrimitives';
 
 export function PayrollSummarySection({
   payroll,
@@ -7,11 +8,12 @@ export function PayrollSummarySection({
   payroll: CheckDetailsOverviewData['payroll'];
 }) {
   return (
-    <DeepModuleCard
+    <DeepModuleSection
       id="payroll-summary"
       title="Bill"
       className="overview-card--payroll"
     >
+      <PaidGauge paid={payroll.paid} owes={payroll.owes} />
       <dl className="divide-y divide-[#D1D5DB] dark:divide-white/20">
         <div className="beacon-type-metadata grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-2.5 font-medium">
           <dt className="text-[#737373] dark:text-[#9CA3AF]">Item</dt>
@@ -29,15 +31,7 @@ export function PayrollSummarySection({
             </dd>
           </div>
         ))}
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-2.5 text-[#2563EB] dark:text-[#93C5FD]">
-          <dt className="beacon-type-primary-content font-semibold">
-            Still owes
-          </dt>
-          <dd className="beacon-type-primary-content text-right font-semibold tabular-nums">
-            {payroll.stillOwes}
-          </dd>
-        </div>
       </dl>
-    </DeepModuleCard>
+    </DeepModuleSection>
   );
 }

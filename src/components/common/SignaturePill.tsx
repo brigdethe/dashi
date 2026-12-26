@@ -24,7 +24,7 @@ export interface SignaturePillProps {
 
 const VARIANT_CLASS: Record<SignaturePillVariant, string> = {
   brand:
-    'bg-[#2563EB] shadow-[0_1px_3px_rgba(37,99,235,0.35)]',
+    'bg-[var(--brand)] shadow-[0_1px_3px_color-mix(in_srgb,var(--brand)_35%,transparent)]',
   surface:
     'bg-white shadow-[0_8px_20px_-12px_rgba(17,17,17,0.45)]',
 };

@@ -202,7 +202,7 @@ export const BlockGraph: React.FC<BlockGraphProps> = ({
           transform: `translate(${-activeNormX * 100}%, -135%)`,
         }}
       >
-        <div className="beacon-type-chart-tooltip flex items-center justify-center whitespace-nowrap rounded-full border border-[#2563EB]/25 bg-white px-2 py-1 text-[#111111] shadow-[0_4px_16px_rgba(37,99,235,0.18),0_1px_4px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-[#1F2937] dark:text-[#F3F4F6]">
+        <div className="beacon-type-chart-tooltip flex items-center justify-center whitespace-nowrap rounded-full border border-[var(--brand)]/25 bg-white px-2 py-1 text-[#111111] shadow-[0_4px_16px_color-mix(in_srgb,var(--brand)_18%,transparent),0_1px_4px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-[#1F2937] dark:text-[#F3F4F6]">
           {formatValue(activeValue, data[nearestIndex])}
         </div>
       </div>

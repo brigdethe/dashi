@@ -34,7 +34,7 @@ export const OverflowMenu: React.FC<OverflowMenuProps> = ({
         onClick={() => setIsOpen(!isOpen)}
         aria-label={`Options for ${cardTitle}`}
         aria-expanded={isOpen}
-        className="w-8 h-8 rounded-full bg-white hover:bg-black/[0.02] border border-[#2563EB]/35 flex items-center justify-center text-[#555555] hover:text-[#111111] transition-all shadow-[0_1px_2px_rgba(0,0,0,0.02)] active:scale-95 cursor-pointer"
+        className="w-8 h-8 rounded-full bg-white hover:bg-black/[0.02] border border-[var(--brand)]/35 flex items-center justify-center text-[#555555] hover:text-[#111111] transition-all shadow-[0_1px_2px_rgba(0,0,0,0.02)] active:scale-95 cursor-pointer"
       >
         <MoreHorizontal className="w-4 h-4 text-[#555555]" />
       </button>
@@ -42,9 +42,9 @@ export const OverflowMenu: React.FC<OverflowMenuProps> = ({
       <FluidPopover
         open={isOpen}
         presenceKey={`overflow-${cardTitle}`}
-        className="absolute right-0 top-10 w-48 bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_12px_32px_-4px_rgba(0,0,0,0.14),0_0_1px_1px_rgba(0,0,0,0.05)] border border-[#2563EB]/30 py-1.5 z-40"
+        className="absolute right-0 top-10 w-48 bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_12px_32px_-4px_rgba(0,0,0,0.14),0_0_1px_1px_rgba(0,0,0,0.05)] border border-[var(--brand)]/30 py-1.5 z-40"
       >
-        <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#888888] border-b border-[#2563EB]/25">
+        <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#888888] border-b border-[var(--brand)]/25">
           {cardTitle}
         </div>
         <button

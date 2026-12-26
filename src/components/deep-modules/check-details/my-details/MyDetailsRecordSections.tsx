@@ -3,7 +3,7 @@ import type { MyDetailsField, MyDetailsSection } from '../overview/types';
 import { PLACEHOLDER_NOTE_ID } from '../overview/OverviewPrimitives';
 import {
   DeepModuleButton,
-  DeepModuleCard,
+  DeepModuleSection,
   DeepModuleRecordRow,
 } from '../../DeepModulePrimitives';
 
@@ -64,7 +64,7 @@ export function MyDetailsRecordSections({ sections }: { sections: MyDetailsSecti
     <div className="my-details-record my-details-section-stack">
       {sections.map((section) => (
         <div key={section.id} className="my-details-record__section">
-          <DeepModuleCard
+          <DeepModuleSection
             id={`my-details-${section.id}`}
             title={section.title}
             className="my-details-section"
@@ -84,7 +84,7 @@ export function MyDetailsRecordSections({ sections }: { sections: MyDetailsSecti
             <dl className="my-details-record__fields my-details-section__fields">
               {section.fields.map(renderMyDetailsRecordField)}
             </dl>
-          </DeepModuleCard>
+          </DeepModuleSection>
         </div>
       ))}
     </div>

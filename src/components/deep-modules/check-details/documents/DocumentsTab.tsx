@@ -15,7 +15,7 @@ import { DOCUMENT_PURPOSES, INITIAL_DOCUMENTS } from './documentsData';
 import type { DocumentItem } from './documentsTypes';
 import {
   DeepModuleField,
-  DeepModuleCard,
+  DeepModuleSection,
   DeepModuleLayout,
   DeepModulePane,
   DeepModuleRecordRow,
@@ -71,7 +71,7 @@ function DocumentRow({ item }: { item: DocumentItem; key?: string }) {
             <IconPlaceholderAction label={`Download ${item.fileName}`} icon={Download} />
           </>
         ) : item.readable ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF6FF] px-2.5 py-1 text-[11px] font-medium text-[#2563EB] dark:bg-[#1E3A8A]/30 dark:text-[#93C5FD]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-wash)] px-2.5 py-1 text-[11px] font-medium text-[var(--brand)] dark:bg-[var(--brand-deep)]/30 dark:text-[var(--brand-mid)]">
             <ShieldAlert className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
             Safety check
           </span>
@@ -96,7 +96,6 @@ export function DocumentsTab({ recordTabs }: DocumentsTabProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const withheldCount = documents.filter((d) => !d.readable).length;
-  const cleanCount = documents.filter((d) => d.status === 'clean' && d.readable).length;
 
   const handleFileSelected = (file: File) => {
     setIsUploading(true);
@@ -138,7 +137,7 @@ export function DocumentsTab({ recordTabs }: DocumentsTabProps) {
 
         <div className="deep-module-scroll-content thin-scrollbar documents-tab__aside-content">
           {/* Attach Evidence Card */}
-          <DeepModuleCard id="attach-document-evidence" title="Add a paper">
+          <DeepModuleSection id="attach-document-evidence" title="Add a paper">
           <div className="space-y-3">
             <p className="text-[12.5px] leading-relaxed text-[#555555] dark:text-[#9CA3AF]">
               Add a photo or scan to this guest’s record.
@@ -203,11 +202,11 @@ export function DocumentsTab({ recordTabs }: DocumentsTabProps) {
               </div>
             ) : null}
           </div>
-        </DeepModuleCard>
+        </DeepModuleSection>
 
         {/* Legal Rights Notice Card (Act 843 compliance) */}
         {withheldCount > 0 ? (
-          <DeepModuleCard id="withheld-legal-notice" title="Private files">
+          <DeepModuleSection id="withheld-legal-notice" title="Private files">
             <div className="flex items-start gap-2.5">
               <AlertCircle
                 className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]"
@@ -220,32 +219,9 @@ export function DocumentsTab({ recordTabs }: DocumentsTabProps) {
                 Ask the manager if you need to see them.
               </p>
             </div>
-          </DeepModuleCard>
+          </DeepModuleSection>
         ) : null}
 
-        {/* Document Stats & Verification Status */}
-        <DeepModuleCard id="document-verification-status" title="On file">
-          <div className="space-y-2.5 text-[12.5px]">
-            <div className="flex items-center justify-between border-b border-[#2563EB]/10 pb-2 dark:border-white/10">
-              <span className="text-[#555555] dark:text-[#9CA3AF]">Papers</span>
-              <span className="font-[550] text-[#111111] dark:text-[#F3F4F6]">
-                {documents.length}
-              </span>
-            </div>
-            <div className="flex items-center justify-between border-b border-[#2563EB]/10 pb-2 dark:border-white/10">
-              <span className="text-[#555555] dark:text-[#9CA3AF]">Ready to open</span>
-              <span className="font-[550] text-[#14B83C] dark:text-[#34D399]">
-                {cleanCount}
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-[#555555] dark:text-[#9CA3AF]">Last added</span>
-              <span className="font-normal text-[#737373] dark:text-[#9CA3AF]">
-                {documents[0] ? formatDate(documents[0].uploadedAt) : 'Never'}
-              </span>
-            </div>
-          </div>
-        </DeepModuleCard>
         </div>
       </DeepModulePane>
 

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import {
   DeepModuleButton,
-  DeepModuleCard,
+  DeepModuleSection,
   DeepModuleField,
   DeepModuleInput,
   DeepModuleLayout,
@@ -12,6 +12,7 @@ import {
   DeepModuleTable,
 } from '../DeepModulePrimitives';
 import { TopTab } from '../../TopTab';
+import { MoneyCalendar } from '../../charts/hotel/MoneyCalendar';
 import { SignaturePill } from '../../common/SignaturePill';
 import { REQUEST_TIME_AWAY_FIXTURE } from './requestTimeAwayData';
 import type {
@@ -106,6 +107,10 @@ export function RequestTimeAwayModule({
     guest: guest.trim(),
   }), [firstDay, lastDay, roomTypeId, guest, nights]);
 
+  const dayCount =
+    historyFilter === '7 days' ? 7 : historyFilter === '30 days' ? 30 : Math.max(1, Number.parseInt(customDays, 10) || 14);
+  const shownDays = model.historyDays.slice(0, dayCount);
+
   const requestIsComplete = Boolean(roomTypeId && nights && draft.guest);
   const chosenType = model.roomTypes.find((type) => type.id === roomTypeId);
   const datesAreWrong = Boolean(firstDay && lastDay && !nights);
@@ -131,7 +136,7 @@ export function RequestTimeAwayModule({
                 A booking stays pending until one night is paid. Then it can be confirmed.
               </p>
 
-              <DeepModuleCard id="time-away-request-card" title="Book a room">
+              <DeepModuleSection id="time-away-request-card" title="Book a room">
               <p className="time-away-hint">
                 Pick the room type and dates, then find the guest or add a new one.
               </p>
@@ -222,7 +227,7 @@ export function RequestTimeAwayModule({
                   Create reservation
                 </DeepModuleButton>
               </form>
-            </DeepModuleCard>
+            </DeepModuleSection>
           </div>
         </DeepModulePane>
 
@@ -570,9 +575,7 @@ export function RequestTimeAwayModule({
           </div>
 
           <div className="time-away-table-section">
-            <p className="time-away-table-section__subtitle">
-              Arrivals, departures, rooms taken, and money received each day.
-            </p>
+            <MoneyCalendar days={shownDays} />
 
             <div className="time-away-history-table-wrap">
               <DeepModuleTable className="time-away-table time-away-table--history">
@@ -587,14 +590,7 @@ export function RequestTimeAwayModule({
                   </tr>
                 </thead>
                 <tbody>
-                  {model.historyDays.slice(
-                    0,
-                    historyFilter === '7 days'
-                      ? 7
-                      : historyFilter === '30 days'
-                        ? 30
-                        : Math.max(1, Number.parseInt(customDays, 10) || 14),
-                  ).map((day) => {
+                  {shownDays.map((day) => {
                     const status = dayStatus(day.taken);
                     return (
                       <tr key={day.id}>

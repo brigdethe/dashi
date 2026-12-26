@@ -79,16 +79,16 @@ test('preserves document content and only shows the overflow action when reporte
   assert.doesNotMatch(markup, /overview-card(?:\s|")/);
 });
 
-test('keeps the approved responsive card order and folds personal details into the profile', () => {
+test('shows who it is, then the charts, then the details', () => {
   const markup = renderToStaticMarkup(<CheckDetailsOverview />);
   const orderedHeadings = [
-    'Guest profile',
-    '>Documents<',
-    'What is still missing',
-    'Guest requests',
+    'Efua Nyarko',
     'Charges by night',
-    '>Room 301<',
     '>Bill<',
+    '>Room 301<',
+    '>Documents<',
+    'Stay details',
+    'What is still missing',
   ];
 
   const positions = orderedHeadings.map((heading) => markup.indexOf(heading));
@@ -96,7 +96,6 @@ test('keeps the approved responsive card order and folds personal details into t
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual([...positions].sort((left, right) => left - right), positions);
   assert.equal((markup.match(/overview-grid--pair/g) ?? []).length, 1);
-  assert.equal((markup.match(/overview-grid--attendance-payroll/g) ?? []).length, 1);
   assert.match(markup, /overview-profile-layout__primary/);
   assert.match(markup, /overview-profile-layout__secondary/);
   const orderedProfileRows = [
@@ -179,7 +178,8 @@ test('adds the bill and the nightly charges up to the same stay', () => {
   const amount = (text: string) => Number(text.replace(/,/g, ''));
   const { payroll, hoursPeriods } = checkDetailsOverviewData;
   const owed = payroll.lines.reduce((sum, line) => sum + amount(line.value), 0);
-  assert.equal(owed, amount(payroll.stillOwes));
+  assert.equal(owed, payroll.owes);
+  assert.equal(payroll.paid + payroll.owes, hoursPeriods[0].total);
 
   for (const period of hoursPeriods) {
     assert.equal(period.days.reduce((sum, day) => sum + day.amount, 0), period.total);

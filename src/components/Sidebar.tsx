@@ -10,7 +10,7 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
-import beaconLogo from '../assets/beacon-logo.webp';
+import hotelLogo from '../assets/tisha-logo.png';
 import { SignaturePill } from './common/SignaturePill';
 
 export type WorkspaceItem =
@@ -127,11 +127,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
 
         <div className={`glass-sidebar__brand ${collapsed ? 'glass-sidebar__brand--small' : ''}`}>
-          <img
-            src={beaconLogo}
-            alt=""
-            className="glass-sidebar__logo"
-          />
+          <img src={hotelLogo} alt="" className="glass-sidebar__logo" />
           <div
             className={`glass-sidebar__brand-text ${
               collapsed ? 'glass-sidebar__brand-text--hidden' : ''

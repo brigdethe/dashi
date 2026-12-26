@@ -3,7 +3,7 @@ import test from 'node:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
   DeepModuleButton,
-  DeepModuleCard,
+  DeepModuleSection,
   DeepModuleField,
   DeepModuleInput,
   DeepModuleLayout,
@@ -16,9 +16,9 @@ test('card and layout primitives preserve semantic regions and shared hooks', ()
   const markup = renderToStaticMarkup(
     <DeepModuleLayout aria-label="Employee record">
       <DeepModulePane as="main" variant="primary">
-        <DeepModuleCard id="identity" title="Identity" action={<span>Edit</span>}>
+        <DeepModuleSection id="identity" title="Identity" action={<span>Edit</span>}>
           Details
-        </DeepModuleCard>
+        </DeepModuleSection>
       </DeepModulePane>
       <DeepModulePane as="aside" variant="secondary">Summary</DeepModulePane>
     </DeepModuleLayout>,

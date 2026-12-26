@@ -3,7 +3,7 @@ import type { AttendanceMonth, AttendanceStatus, CompletionSummary } from './typ
 import {
   IconPlaceholderAction,
 } from './OverviewPrimitives';
-import { DeepModuleCard } from '../../DeepModulePrimitives';
+import { DeepModuleSection } from '../../DeepModulePrimitives';
 
 export function MissingInformationSection({
   summary,
@@ -67,16 +67,16 @@ const STATUS_LABEL: Record<AttendanceStatus, string> = {
 };
 
 const STATUS_MARKER_CLASS: Record<AttendanceStatus, string> = {
-  present: 'bg-[#2563EB]',
-  remote: 'bg-[#60A5FA]',
+  present: 'bg-[var(--brand)]',
+  remote: 'bg-[var(--brand-bright)]',
   late: 'bg-[#FDE68A]',
-  leave: 'bg-[#DBEAFE]',
+  leave: 'bg-[var(--brand-pale)]',
   none: 'bg-transparent',
 };
 
 export function AttendanceSection({ attendance }: { attendance: AttendanceMonth }) {
   return (
-    <DeepModuleCard id="attendance" title="Room 301" className="overview-card--attendance">
+    <DeepModuleSection id="attendance" title="Room 301" className="overview-card--attendance">
       <div className="overview-attendance-toolbar mb-3 flex items-center justify-between gap-3">
         <p className="beacon-type-compact-control font-medium text-[#333333] dark:text-[#E5E7EB]">{attendance.label}</p>
         <div className="flex gap-1.5">
@@ -133,6 +133,6 @@ export function AttendanceSection({ attendance }: { attendance: AttendanceMonth 
           </li>
         ))}
       </ul>
-    </DeepModuleCard>
+    </DeepModuleSection>
   );
 }

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import type { SkillAssessment, SkillScore } from './types';
 import { SignaturePill } from '../../../common/SignaturePill';
-import { DeepModuleCard } from '../../DeepModulePrimitives';
+import { DeepModuleSection } from '../../DeepModulePrimitives';
 import { SkillLineChart } from './SkillLineChart';
 import { DEFAULT_SKILLS_VIEW, SKILLS_VIEWS } from './skillsViewConfig';
 import type { SkillsView } from './skillsViewConfig';
@@ -66,7 +66,7 @@ export function SkillsSection({
   const selected = assessments.find((assessment) => assessment.id === selectedId) ?? assessments[0];
 
   return (
-    <DeepModuleCard id="skills" title="How full each room type is" className="overview-card--skills">
+    <DeepModuleSection id="skills" title="How full each room type is" className="overview-card--skills">
       <div className="overview-skills-content">
         <div className="overview-skills-controls">
           {view !== 'line' ? (
@@ -149,13 +149,13 @@ export function SkillsSection({
           </div>
         ) : null}
       </div>
-    </DeepModuleCard>
+    </DeepModuleSection>
   );
 }
 
 export function PerformanceOverviewSection({ emptyState }: { emptyState: string }) {
   return (
-    <DeepModuleCard
+    <DeepModuleSection
       id="performance-overview"
       title="Guest requests"
       className="overview-card--performance"
@@ -170,6 +170,6 @@ export function PerformanceOverviewSection({ emptyState }: { emptyState: string 
           {emptyState}
         </p>
       </div>
-    </DeepModuleCard>
+    </DeepModuleSection>
   );
 }

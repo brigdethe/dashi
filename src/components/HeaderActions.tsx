@@ -122,9 +122,9 @@ export const HeaderActions: React.FC = () => {
         <FluidPopover
           open={showSearch}
           presenceKey="header-search"
-          className="header-popover absolute right-0 top-12 w-80 sm:w-96 bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_16px_40px_-6px_rgba(0,0,0,0.18)] border border-[#2563EB]/35 p-3 z-50"
+          className="header-popover absolute right-0 top-12 w-80 sm:w-96 bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_16px_40px_-6px_rgba(0,0,0,0.18)] border border-[var(--brand)]/35 p-3 z-50"
         >
-          <div className="flex items-center gap-2 border-b border-[#2563EB]/30 pb-2 px-1">
+          <div className="flex items-center gap-2 border-b border-[var(--brand)]/30 pb-2 px-1">
             <Search className="w-4 h-4 text-[#888888]" />
             <input
               type="text"
@@ -200,9 +200,9 @@ export const HeaderActions: React.FC = () => {
         <FluidPopover
           open={showNotifications}
           presenceKey="header-notifications"
-          className="header-popover absolute right-0 top-12 w-80 bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_16px_40px_-6px_rgba(0,0,0,0.18)] border border-[#2563EB]/35 p-3 z-50"
+          className="header-popover absolute right-0 top-12 w-80 bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_16px_40px_-6px_rgba(0,0,0,0.18)] border border-[var(--brand)]/35 p-3 z-50"
         >
-          <div className="flex items-center justify-between pb-2 border-b border-[#2563EB]/30 px-1">
+          <div className="flex items-center justify-between pb-2 border-b border-[var(--brand)]/30 px-1">
             <span className="font-semibold text-xs text-[#111111]">
               {DEFAULT_UPDATES.length} alerts
             </span>
@@ -248,9 +248,9 @@ export const HeaderActions: React.FC = () => {
         <FluidPopover
           open={showUserMenu}
           presenceKey="header-user"
-          className="header-popover absolute right-0 top-12 w-60 bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_16px_40px_-6px_rgba(0,0,0,0.18)] border border-[#2563EB]/35 p-3 z-50"
+          className="header-popover absolute right-0 top-12 w-60 bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_16px_40px_-6px_rgba(0,0,0,0.18)] border border-[var(--brand)]/35 p-3 z-50"
         >
-          <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#2563EB]/30">
+          <div className="flex items-center gap-2.5 pb-2.5 border-b border-[var(--brand)]/30">
             <div className="w-9 h-9 rounded-full overflow-hidden bg-gray-100">
               <img
                 src={ADWOA_AVATAR_URL}

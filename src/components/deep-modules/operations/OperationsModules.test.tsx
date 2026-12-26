@@ -8,6 +8,8 @@ import {
   PolicyStudioModule,
   ReportWriterModule,
 } from './OperationsModules';
+import { ANALYTICS_METRICS, DECEMBER_MONEY } from './operationsModuleData';
+import { REQUEST_TIME_AWAY_FIXTURE } from '../request-time-away/requestTimeAwayData';
 
 const modules = [
   [PayrollOperationsModule, 'Pay runs'],
@@ -26,11 +28,10 @@ test('renders each Operations module with a semantic table', () => {
   }
 });
 
-test('keeps Operations tables outside cards', () => {
+test('uses plain sections, never cards', () => {
   for (const [Component] of modules) {
     const markup = renderToStaticMarkup(createElement(Component));
-    const cards = markup.match(/<section[^>]*deep-module-card[\s\S]*?<\/section>/g) ?? [];
-    for (const card of cards) assert.doesNotMatch(card, /<table/);
+    assert.doesNotMatch(markup, /deep-module-card|beacon-(primary|nested)-card/);
   }
 });
 
@@ -47,4 +48,24 @@ test('labels every late check-out control', () => {
     assert.match(markup, new RegExp(`<label[^>]*for="${id}"`));
     assert.match(markup, new RegExp(`<select[^>]*id="${id}"`));
   }
+});
+
+test('adds December up to the month total and matches the daily records', () => {
+  const total = DECEMBER_MONEY.reduce((sum, period) => sum + period.amount, 0);
+  const month = ANALYTICS_METRICS.find((metric) => metric.id === 'month');
+  assert.equal(total, Number(month?.value.replace(/[^\d]/g, '')));
+
+  const received = (from: number, to: number) =>
+    REQUEST_TIME_AWAY_FIXTURE.historyDays
+      .filter((day) => Number(day.date.slice(-2)) >= from && Number(day.date.slice(-2)) <= to)
+      .reduce((sum, day) => sum + day.received, 0);
+  assert.equal(received(10, 16), DECEMBER_MONEY[2].amount);
+  assert.equal(received(17, 23), DECEMBER_MONEY[3].amount);
+  assert.equal(received(24, 25), DECEMBER_MONEY[4].amount);
+});
+
+test('puts the charts before the numbers in Reports', () => {
+  const markup = renderToStaticMarkup(createElement(AnalyticsOperationsModule));
+  assert.ok(markup.indexOf('How full each room type is') < markup.indexOf('The hotel now'));
+  assert.ok(markup.indexOf('How December added up') < markup.indexOf('The hotel now'));
 });

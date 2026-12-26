@@ -30,7 +30,7 @@
 .continue-joining__scroll {
   display: flex;
   flex-direction: column;
-  gap: var(--dashboard-layout-gap);
+  gap: 1.75rem;
   padding-right: 0.125rem;
 }
 
@@ -38,7 +38,7 @@
   border: 0;
   padding: 0.125rem 0;
   background: transparent;
-  color: #2563eb;
+  color: var(--brand);
   font-family: var(--beacon-font-family);
   font-size: var(--beacon-type-supporting);
   font-weight: 550;
@@ -67,7 +67,7 @@
 }
 
 .joining-table-section__header {
-  border-bottom: 1px solid rgb(37 99 235 / 0.12);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 12%, transparent);
   padding-bottom: 0.625rem;
 }
 
@@ -93,7 +93,7 @@
 }
 
 .joining-accordion {
-  border-bottom: 1px solid rgb(37 99 235 / 0.12);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 12%, transparent);
   padding: 0.625rem 0;
 }
 
@@ -145,13 +145,13 @@
   height: 4px;
   overflow: hidden;
   border-radius: 2px;
-  background: rgb(37 99 235 / 0.12);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
 }
 
 .joining-progress span {
   display: block;
   height: 100%;
-  background: #2563eb;
+  background: var(--brand);
 }
 
 .joining-table {
@@ -161,7 +161,7 @@
 }
 
 .joining-table th {
-  border-bottom: 1px solid rgb(37 99 235 / 0.12);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 12%, transparent);
   padding: 0 0.625rem 0.5rem 0;
   color: var(--beacon-color-text-secondary);
   font-size: var(--beacon-type-compact-metadata);
@@ -170,7 +170,7 @@
 }
 
 .joining-table td {
-  border-bottom: 1px solid rgb(37 99 235 / 0.1);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 10%, transparent);
   padding: 0.625rem 0.625rem 0.625rem 0;
   color: var(--beacon-color-text-body);
   font-size: var(--beacon-type-supporting);
@@ -232,16 +232,16 @@
 
 .joining-status--ready,
 .joining-status--in_progress {
-  color: #2563eb;
+  color: var(--status-normal);
 }
 
 .joining-status--completed {
-  color: #14b83c;
+  color: #15803d;
 }
 
 .joining-status--blocked,
 .joining-status--awaiting_evidence {
-  color: #d97706;
+  color: #b45309;
 }
 
 .joining-status--cancelled {
@@ -249,7 +249,7 @@
 }
 
 .dark .joining-link {
-  color: #60a5fa;
+  color: var(--brand-bright);
 }
 
 .dark .joining-table th,
@@ -259,7 +259,7 @@
 
 .dark .joining-status--ready,
 .dark .joining-status--in_progress {
-  color: #93c5fd;
+  color: var(--status-normal);
 }
 
 .dark .joining-status--completed {

@@ -2,7 +2,7 @@
   container: check-details-overview / inline-size;
   display: flex;
   flex-direction: column;
-  gap: clamp(0.875rem, var(--dashboard-layout-gap, 0.875rem), 1.25rem);
+  gap: 1.75rem;
   max-width: 60rem;
   padding: 1rem 1.25rem 1.5rem;
 }
@@ -10,7 +10,7 @@
 .overview-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(0.875rem, var(--dashboard-layout-gap, 0.875rem), 1.25rem);
+  gap: 1.75rem 2rem;
 }
 
 .overview-grid--pair {
@@ -42,20 +42,20 @@
 .overview-profile-layout {
   display: flex;
   align-items: stretch;
-  gap: clamp(0.875rem, var(--dashboard-layout-gap, 0.875rem), 1.25rem);
+  gap: 1.75rem 2rem;
 }
 
 .overview-profile-layout__primary {
-  flex: 11 1 0;
+  flex: 1 1 0;
   min-width: 0;
 }
 
 .overview-profile-layout__secondary {
   display: flex;
-  flex: 9 1 0;
+  flex: 1 1 0;
   min-width: 0;
   flex-direction: column;
-  gap: clamp(0.875rem, var(--dashboard-layout-gap, 0.875rem), 1.25rem);
+  gap: 1.75rem;
 }
 
 .overview-profile-layout__primary > .overview-card,
@@ -63,15 +63,6 @@
   width: 100%;
   max-width: none;
   height: auto;
-}
-
-.overview-card--feature {
-  width: fit-content;
-  max-width: 100%;
-  align-self: start;
-  justify-self: start;
-  border-color: rgb(37 99 235 / 0.24);
-  box-shadow: 0 10px 26px -20px rgb(37 99 235 / 0.38);
 }
 
 .overview-card--feature .overview-card__title {
@@ -147,7 +138,7 @@
   flex: 0 0 auto;
   margin-top: 0.42em;
   border-radius: 999px;
-  background: #2563eb;
+  background: var(--brand);
 }
 
 .overview-document-file-icon {
@@ -200,14 +191,14 @@
 }
 
 .overview-documents-section .overview-icon-action:hover {
-  background: rgb(37 99 235 / 0.07);
-  color: #2563eb;
+  background: color-mix(in srgb, var(--brand) 7%, transparent);
+  color: var(--brand);
   transform: none;
 }
 
 .overview-documents-section .overview-document-row:hover,
 .overview-documents-section .overview-document-row:focus-within {
-  background: rgb(37 99 235 / 0.04);
+  background: color-mix(in srgb, var(--brand) 4%, transparent);
 }
 
 .overview-documents-section .overview-action--plain {
@@ -219,7 +210,7 @@
 .overview-documents-section .overview-action--plain:hover {
   border-color: transparent;
   background: transparent;
-  color: #2563eb;
+  color: var(--brand);
   transform: none;
 }
 
@@ -242,31 +233,31 @@
   align-items: center;
   justify-content: center;
   gap: 0.375rem;
-  border: 1px solid rgb(37 99 235 / 0.22);
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
   border-radius: 999px;
   padding: 0.3rem 0.75rem;
-  color: #2563eb;
+  color: var(--brand);
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
 }
 
 .overview-action:hover {
-  border-color: rgb(37 99 235 / 0.38);
-  background: rgb(37 99 235 / 0.08);
+  border-color: color-mix(in srgb, var(--brand) 38%, transparent);
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
   transform: translateY(-1px);
 }
 
 .overview-action--primary {
-  border-color: #2563eb;
-  background: #2563eb;
+  border-color: var(--brand);
+  background: var(--brand);
   color: #ffffff;
-  box-shadow: 0 2px 7px rgb(37 99 235 / 0.22);
+  box-shadow: 0 2px 7px color-mix(in srgb, var(--brand) 22%, transparent);
 }
 
 .overview-action--primary:hover {
-  border-color: #1d4ed8;
-  background: #1d4ed8;
+  border-color: var(--brand-strong);
+  background: var(--brand-strong);
 }
 
 .overview-action--plain {
@@ -286,8 +277,8 @@
 }
 
 .overview-icon-action:hover {
-  background: rgb(37 99 235 / 0.1);
-  color: #2563eb;
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+  color: var(--brand);
   transform: translateY(-1px);
 }
 
@@ -297,8 +288,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: rgb(37 99 235 / 0.09);
-  color: #2563eb;
+  background: color-mix(in srgb, var(--brand) 9%, transparent);
+  color: var(--brand);
 }
 
 .overview-profile-facts {
@@ -327,16 +318,6 @@
 
 .overview-card--skills {
   position: relative;
-}
-
-.overview-card--performance {
-  display: flex;
-  flex-direction: column;
-  border-color: rgb(37 99 235 / 0.25);
-  border-radius: 24px;
-  box-shadow:
-    0 8px 28px -6px rgb(15 23 42 / 0.12),
-    0 2px 8px rgb(15 23 42 / 0.04);
 }
 
 .overview-card--performance .overview-card__title {
@@ -442,7 +423,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #2563eb;
+  background: var(--brand);
 }
 
 .overview-skill-chart__score {
@@ -495,7 +476,7 @@
 }
 
 .overview-skill-chart__row:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -588,7 +569,7 @@
 }
 
 .overview-skill-line-chart__column-target:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--brand);
   outline-offset: -2px;
 }
 
@@ -686,7 +667,7 @@
   max-width: 100%;
   flex-wrap: wrap;
   gap: 0.25rem;
-  border: 1px solid rgb(37 99 235 / 0.2);
+  border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent);
   border-radius: 999px;
   background: #f4f4f2;
   padding: 0.25rem;
@@ -727,7 +708,7 @@
 
 .overview-select {
   width: 100%;
-  border: 1px solid rgb(37 99 235 / 0.18);
+  border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent);
   border-radius: 12px;
   background: #ffffff;
   padding: 0.5rem 0.75rem;
@@ -736,7 +717,7 @@
 }
 
 .overview-select:hover {
-  border-color: rgb(37 99 235 / 0.34);
+  border-color: color-mix(in srgb, var(--brand) 34%, transparent);
 }
 
 .overview-document-row {
@@ -744,16 +725,11 @@
 }
 
 .overview-document-row:hover {
-  background: rgb(37 99 235 / 0.06);
+  background: color-mix(in srgb, var(--brand) 6%, transparent);
 }
 
 .overview-attendance-calendar {
   gap: 0;
-}
-
-.overview-card--attendance,
-.overview-card--payroll {
-  padding: 0.75rem 0.875rem 0.875rem;
 }
 
 .overview-card--attendance .overview-card__header,
@@ -781,7 +757,7 @@
 .overview-attendance-day {
   min-height: 1.875rem;
   aspect-ratio: auto;
-  border-top: 1px solid rgb(37 99 235 / 0.22);
+  border-top: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
   padding: 0.25rem 0.25rem 0.1875rem;
   font-size: 10.5px;
   line-height: 1;
@@ -828,7 +804,7 @@
 }
 
 .overview-card--attendance .overview-icon-action:hover {
-  background: rgb(37 99 235 / 0.07);
+  background: color-mix(in srgb, var(--brand) 7%, transparent);
   color: #111111;
   transform: none;
 }
@@ -863,10 +839,25 @@
 }
 
 /* Overview typography follows the shared hierarchy without affecting sibling tabs. */
+/* Every heading in the record sits on the same line, whether or not it has buttons. */
+.check-details-overview .overview-card__header {
+  min-height: 2.5rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 10%, transparent);
+  padding-bottom: 0.5rem;
+}
+
+.dark .check-details-overview .overview-card__header {
+  border-bottom-color: rgb(255 255 255 / 0.08);
+}
+
 .check-details-overview .overview-card__title,
 .check-details-overview .overview-documents-section .overview-card__title,
 .check-details-overview .overview-card--performance .overview-card__title {
+  color: var(--beacon-color-text-primary);
   font-size: var(--beacon-type-section-heading);
+  font-weight: 550;
 }
 
 .check-details-overview .overview-card--feature .overview-card__title {
@@ -967,7 +958,7 @@
 .my-details-tab__content {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  gap: 1.75rem;
   padding-right: 0.125rem;
 }
 
@@ -985,7 +976,7 @@
 }
 
 .my-details-quick-look__header {
-  border-bottom: 1px solid rgb(37 99 235 / 0.12);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 12%, transparent);
   padding-bottom: 0.625rem;
 }
 
@@ -1059,7 +1050,7 @@
 .my-details-quick-look__fact {
   display: flex;
   min-width: 0;
-  border-bottom: 1px solid rgb(37 99 235 / 0.1);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 10%, transparent);
   padding: 0.3125rem 0;
   justify-content: flex-end;
 }
@@ -1103,7 +1094,7 @@
   align-items: center;
   justify-content: space-between;
   border: 0;
-  border-bottom: 1px solid rgb(37 99 235 / 0.12);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 12%, transparent);
   background: transparent;
   padding: 0 0 0.625rem;
   color: inherit;
@@ -1169,7 +1160,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
-  border-bottom: 1px solid rgb(37 99 235 / 0.1);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 10%, transparent);
   padding: 0.4375rem 0;
   font-size: 12px;
 }
@@ -1210,7 +1201,7 @@
 .my-details-section-stack {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  gap: 1.75rem;
 }
 
 .my-details-section .overview-card__header,
@@ -1230,7 +1221,7 @@
   border-radius: 0;
   background: transparent;
   padding: 0;
-  color: #2563eb;
+  color: var(--brand);
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
@@ -1254,7 +1245,7 @@
   border-radius: 6px;
   background: transparent;
   padding: 0.125rem 0.375rem;
-  color: #2563eb;
+  color: var(--brand);
   font-size: 11.5px;
   font-weight: 600;
   line-height: 1;
@@ -1263,7 +1254,7 @@
 }
 
 .my-details-field__add-btn:hover {
-  background: rgba(37, 99, 235, 0.08);
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
 }
 
 .my-details-section__description,
@@ -1353,7 +1344,7 @@
 
 .dark .my-details-section__edit,
 .dark .my-details-field__history {
-  color: #bfdbfe;
+  color: var(--brand-soft);
 }
 
 .dark .my-details-quick-look__header {
@@ -1369,15 +1360,15 @@
 }
 
 .dark .my-details-field__add-btn {
-  color: #60a5fa;
+  color: var(--brand-bright);
 }
 
 .dark .my-details-field__add-btn:hover {
-  background: rgba(96, 165, 250, 0.12);
+  background: color-mix(in srgb, var(--brand-bright) 12%, transparent);
 }
 
 .check-details-overview :is(button, select):focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -1407,18 +1398,18 @@
 }
 
 .dark .overview-documents-section .overview-icon-action:hover {
-  background: rgb(37 99 235 / 0.16);
-  color: #bfdbfe;
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+  color: var(--brand-soft);
 }
 
 .dark .overview-documents-section .overview-document-row:hover,
 .dark .overview-documents-section .overview-document-row:focus-within {
-  background: rgb(37 99 235 / 0.12);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
 }
 
 .dark .overview-documents-section .overview-action--plain:hover {
   background: transparent;
-  color: #93c5fd;
+  color: var(--brand-mid);
 }
 
 .dark .overview-missing-list__item {
@@ -1426,31 +1417,31 @@
 }
 
 .dark .overview-missing-list__bullet {
-  background: #60a5fa;
+  background: var(--brand-bright);
 }
 
 .dark .overview-action {
   border-color: rgb(255 255 255 / 0.14);
-  color: #93c5fd;
+  color: var(--brand-mid);
 }
 
 .dark .overview-action:hover,
 .dark .overview-document-row:hover {
-  background: rgb(37 99 235 / 0.16);
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
 }
 
 .dark .overview-action--primary,
 .dark .overview-action--primary:hover {
-  border-color: #2563eb;
+  border-color: var(--brand);
   color: #ffffff;
 }
 
 .dark .overview-action--primary {
-  background: #2563eb;
+  background: var(--brand);
 }
 
 .dark .overview-action--primary:hover {
-  background: #1d4ed8;
+  background: var(--brand-strong);
 }
 
 .dark .overview-icon-action {
@@ -1459,21 +1450,14 @@
 }
 
 .dark .overview-icon-action:hover {
-  background: rgb(37 99 235 / 0.2);
-  color: #bfdbfe;
+  background: color-mix(in srgb, var(--brand) 20%, transparent);
+  color: var(--brand-soft);
 }
 
 .dark .overview-icon-tile {
-  border-color: rgb(96 165 250 / 0.2);
-  background: rgb(37 99 235 / 0.2);
-  color: #bfdbfe;
-}
-
-.dark .overview-card--performance {
-  border-color: rgb(255 255 255 / 0.12);
-  box-shadow:
-    0 8px 28px -6px rgb(0 0 0 / 0.45),
-    0 2px 8px rgb(0 0 0 / 0.16);
+  border-color: color-mix(in srgb, var(--brand-bright) 20%, transparent);
+  background: color-mix(in srgb, var(--brand) 20%, transparent);
+  color: var(--brand-soft);
 }
 
 .dark .overview-performance-empty__icon {

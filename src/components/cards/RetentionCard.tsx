@@ -11,7 +11,7 @@ export const RetentionCard: React.FC = () => {
 
   return (
     <div
-      className="flex min-h-[185px] w-full flex-1 flex-col justify-between rounded-[24px] border border-[#2563EB]/25 bg-white p-3.5 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.12),0_2px_8px_rgba(15,23,42,0.04)] sm:p-4"
+      className="flex min-h-[185px] w-full flex-1 flex-col justify-between rounded-[24px] border border-[var(--brand)]/25 bg-white p-3.5 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.12),0_2px_8px_rgba(15,23,42,0.04)] sm:p-4"
       id="card-retention"
     >
       <div className="mb-0.5 flex items-center justify-between">

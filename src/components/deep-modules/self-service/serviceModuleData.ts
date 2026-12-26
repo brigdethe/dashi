@@ -1,5 +1,5 @@
 export interface CareerRole { id: string; room: string; type: string; price: string; freeUntil: string; ready: string; }
-export interface LearningRecord { id: string; room: string; type: string; cleaner: string; neededFor: string; progress: number; status: string; waitingForCheck: number; steps: Array<{ id: string; title: string; durationMinutes: number; status: string }>; }
+export interface LearningRecord { id: string; room: string; waitingForCheck: number; steps: Array<{ id: string; title: string; durationMinutes: number; status: string }>; }
 export interface CleaningJob { id: string; room: string; type: string; neededFor: string; status: string; }
 export interface CriticalPosition { id: string; item: string; foundIn: string; foundBy: string; foundOn: string; kept: string; status: string; }
 export interface AssetAssignment { id: string; problem: string; room: string; priority: string; assignedTo: string; status: string; }
@@ -14,7 +14,7 @@ export const CAREER_ROLES: CareerRole[] = [
 ];
 
 export const LEARNING_DATA: LearningRecord = {
-  id: 'clean-303', room: '303', type: 'Master', cleaner: 'Housekeeping', neededFor: 'Selorm Agbeko, 29 Dec', progress: 60, status: 'In progress', waitingForCheck: 20,
+  id: 'clean-303', room: '303', waitingForCheck: 20,
   steps: [
     { id: 'linen', title: 'Change bed linen', durationMinutes: 10, status: 'Completed' },
     { id: 'bathroom', title: 'Clean the bathroom', durationMinutes: 15, status: 'Completed' },
@@ -25,6 +25,7 @@ export const LEARNING_DATA: LearningRecord = {
 };
 
 export const CLEANING_QUEUE: CleaningJob[] = [
+  { id: 'clean-303', room: '303', type: 'Master', neededFor: 'Selorm Agbeko, 29 Dec', status: 'In progress' },
   { id: 'clean-101', room: '101', type: 'Junior Suite', neededFor: 'Abena Owusu, today', status: 'Waiting' },
 ];
 
@@ -33,7 +34,6 @@ export const CRITICAL_POSITIONS: CriticalPosition[] = [
 ];
 
 export const PERFORMANCE_DATA = {
-  task: 'Call guest about tomorrow’s arrival', priority: 'High', assignedTo: 'Nobody yet', status: 'Waiting',
   tasks: [
     { id: 'task-1', task: 'Call guest about tomorrow’s arrival', priority: 'High', assignedTo: 'Nobody yet', due: '25 Dec 2026' },
     { id: 'task-2', task: 'Check minibar stock for the weekend', priority: 'Normal', assignedTo: 'Nobody yet', due: '26 Dec 2026' },
@@ -42,10 +42,12 @@ export const PERFORMANCE_DATA = {
 };
 
 export const COMPANY_DATA = {
-  hotel: 'Tisha Hotel',
-  country: 'Ghana',
-  currency: 'GHS',
-  timeZone: 'Africa/Accra',
+  details: [
+    { id: 'name', name: 'Hotel', value: 'Tisha Hotel' },
+    { id: 'country', name: 'Country', value: 'Ghana' },
+    { id: 'currency', name: 'Currency', value: 'GHS' },
+    { id: 'time-zone', name: 'Time zone', value: 'Africa/Accra' },
+  ] satisfies OrganisationUnit[],
   rules: [
     { id: 'check-in', name: 'Check-in time', value: '2:00 pm' },
     { id: 'check-out', name: 'Check-out time', value: '12:00 noon' },

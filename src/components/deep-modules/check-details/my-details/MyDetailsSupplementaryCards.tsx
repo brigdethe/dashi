@@ -6,7 +6,7 @@ import type {
 import { PLACEHOLDER_NOTE_ID } from '../overview/OverviewPrimitives';
 import {
   DeepModuleButton,
-  DeepModuleCard,
+  DeepModuleSection,
   DeepModuleRecordRow,
 } from '../../DeepModulePrimitives';
 
@@ -34,7 +34,7 @@ export function MyDetailsSupplementaryCards({
 }) {
   return (
     <>
-      <DeepModuleCard
+      <DeepModuleSection
         id="my-details-bank-account"
         title="Payment phone"
         className="my-details-supplement"
@@ -60,9 +60,9 @@ export function MyDetailsSupplementaryCards({
             </p>
           )}
         </div>
-      </DeepModuleCard>
+      </DeepModuleSection>
 
-      <DeepModuleCard
+      <DeepModuleSection
         id="my-details-next-of-kin"
         title="Others in the room"
         action={
@@ -92,9 +92,9 @@ export function MyDetailsSupplementaryCards({
         ) : (
           <p className="my-details-related-label">Nobody else is staying</p>
         )}
-      </DeepModuleCard>
+      </DeepModuleSection>
 
-      <DeepModuleCard
+      <DeepModuleSection
         id="my-details-dependants"
         title="Preferences"
         action={
@@ -116,7 +116,7 @@ export function MyDetailsSupplementaryCards({
         ) : (
           <p className="my-details-related-label">Nothing noted yet</p>
         )}
-      </DeepModuleCard>
+      </DeepModuleSection>
     </>
   );
 }

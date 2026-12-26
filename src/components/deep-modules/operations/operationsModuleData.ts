@@ -34,13 +34,13 @@ export const ANALYTICS_METRICS = [
   { id: 'per-room', name: 'Average per room we have', value: 'GH₵39', definition: 'Room money this month, shared across every room and night.' },
 ] as const;
 
-/** Money received in the last 30 days. */
-export const ANALYTICS_VIEWS = [
-  { id: 'week-1', name: '26 Nov to 2 Dec', view: 'GH₵1,940', detail: '7 days' },
-  { id: 'week-2', name: '3 to 9 Dec', view: 'GH₵2,250', detail: '7 days' },
-  { id: 'week-3', name: '10 to 16 Dec', view: 'GH₵2,360', detail: '7 days' },
-  { id: 'week-4', name: '17 to 23 Dec', view: 'GH₵2,330', detail: '7 days' },
-  { id: 'week-5', name: '24 to 25 Dec', view: 'GH₵3,144', detail: '2 days so far' },
+/** Money received in December, GH₵. It adds up to "Received this month" above. */
+export const DECEMBER_MONEY = [
+  { label: '1 to 2', amount: 730 },
+  { label: '3 to 9', amount: 2250 },
+  { label: '10 to 16', amount: 2360 },
+  { label: '17 to 23', amount: 2330 },
+  { label: '24 to 25', amount: 3144 },
 ] as const;
 
 export const POLICY_LIFECYCLE = ['Write the rule', 'Check it', 'Get it approved', 'Start using it'] as const;
