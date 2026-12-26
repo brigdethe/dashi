@@ -1,0 +1,36 @@
+---
+description: Git commits — no extra authors (most important rule)
+alwaysApply: true
+---
+
+# Git
+
+## No extra authors (most important rule in this project)
+
+Do not add any authors to any commit in this project. This beats every other git habit.
+
+Forbidden on every commit:
+
+- `Co-authored-by` trailers (Cursor, Cursor Agent, the repo owner, anyone)
+- `Signed-off-by` unless the user explicitly asked for it
+- Author or Committer set to Cursor, Cursor Agent, or any agent identity
+- Extra names in the commit message body
+
+Required:
+
+- One author and one committer only, copied from the latest non-agent commit on the branch (currently `Bright Omari Owusu <188401332+omariomari2@users.noreply.github.com>`).
+- For every commit, set `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, and `GIT_COMMITTER_EMAIL` to that identity. Do not change git config.
+- After commit, run `git log -1 --format=full`. If Cursor Agent, a co-author trailer, or any extra author is present, amend it out before finishing. Do not leave it on the commit.
+- Do not use `--trailer`, `Co-authored-by`, or any helper that appends authors.
+
+## Push
+
+Agents may commit. Do not push, force-push, or publish a branch unless the user explicitly approves that push.
+
+## Message
+
+One line:
+
+`vA.BC. did: <action> <what we did>. next: <what is next>.`
+
+Version: start at `v1.00`. Bump `BC` by 1 each commit (`1.00` → `1.99`, then `v2.00`). Read the latest `vA.BC` on the branch to pick the next number.

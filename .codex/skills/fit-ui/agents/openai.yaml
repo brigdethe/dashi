@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fit UI"
+  short_description: "Make BeaconOS UI match its design system"
+  default_prompt: "Use $fit-ui to bring this BeaconOS interface into exact visual alignment."

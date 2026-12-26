@@ -1,0 +1,308 @@
+/* ==========================================================================
+   Privacy Tab Layout & Presentation
+   Matches 11:9 Deep Module Signature Grid (Left 11, Right 9)
+   High-density, calm, and deliberate layout (Ghana Act 843 compliant)
+   ========================================================================== */
+
+.privacy-tab {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+/* Left Column: Tabs & Summary Cards (11 share) */
+.privacy-tab__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.privacy-tab__tabs {
+  flex: 0 0 auto;
+}
+
+.privacy-tab__aside-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding-right: 0.125rem;
+}
+
+/* Subview Navigation inside Aside */
+#privacy-sections-nav .overview-card__header {
+  margin-bottom: 4px;
+  padding-bottom: 6px;
+}
+
+.privacy-subview-nav {
+  position: relative;
+}
+
+.privacy-subview-btn {
+  border: none;
+  outline: none;
+}
+
+/* Right Column: Active Subview Content (9 share) */
+.privacy-tab__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  overflow-y: auto;
+  padding-right: 0.75rem;
+}
+
+.privacy-header {
+  border-bottom: 1px solid rgb(37 99 235 / 0.12);
+  padding-bottom: 0.625rem;
+}
+
+.dark .privacy-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.privacy-header__title {
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  color: #111111;
+}
+
+.dark .privacy-header__title {
+  color: #F3F4F6;
+}
+
+.privacy-header__subtitle {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #6B7280;
+  line-height: 1.35;
+}
+
+.dark .privacy-header__subtitle {
+  color: #9CA3AF;
+}
+
+.privacy-tab__content {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Plain-Text Section Containers (No heavy cards) */
+.privacy-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+}
+
+.dark .privacy-section {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.privacy-section--noborder {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.privacy-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.privacy-section-title {
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dark .privacy-section-title {
+  color: #F3F4F6;
+}
+
+.privacy-section-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  color: #111111;
+}
+
+.dark .privacy-section-toggle {
+  color: #F3F4F6;
+}
+
+.privacy-section-chevron {
+  width: 17px;
+  height: 17px;
+  color: #111111;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+.dark .privacy-section-chevron {
+  color: #F3F4F6;
+}
+
+.privacy-section-chevron--collapsed {
+  transform: rotate(-90deg);
+}
+
+/* Accordion Smooth Animation (CSS Grid 0fr -> 1fr with opacity & margin transition) */
+.privacy-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  margin-top: 0 !important;
+  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.22s ease-out,
+              margin-top 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.28s step-end;
+}
+
+.privacy-accordion-panel--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  margin-top: 8px !important;
+  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.22s ease-out,
+              margin-top 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0s;
+}
+
+.privacy-accordion-panel__inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-accordion-panel,
+  .privacy-section-chevron {
+    transition: none !important;
+  }
+}
+
+/* Bulleted List Pattern for Data Fields (Matches Overview Missing List) */
+.privacy-bullet-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.privacy-bullet-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #374151;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.dark .privacy-bullet-item {
+  color: #D1D5DB;
+}
+
+.privacy-bullet-dot {
+  width: 0.3125rem;
+  height: 0.3125rem;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #2563eb;
+}
+
+.dark .privacy-bullet-dot {
+  background: #60a5fa;
+}
+
+/* Access Log Rows */
+.privacy-audit-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.08);
+}
+
+.dark .privacy-audit-row {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.privacy-audit-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.privacy-audit-row:first-child {
+  padding-top: 0;
+}
+
+/* Letter Form */
+.privacy-input {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  background-color: #ffffff;
+  color: #111111;
+  outline: none;
+  transition: border-color 0.12s ease;
+}
+
+.dark .privacy-input {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #F3F4F6;
+}
+
+.privacy-input:focus {
+  border-color: #2563EB;
+}
+
+.privacy-btn-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 550;
+  background-color: #2563EB;
+  color: #ffffff;
+  transition: opacity 0.12s ease;
+}
+
+.privacy-btn-action:hover {
+  opacity: 0.92;
+}
+
+.privacy-btn-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

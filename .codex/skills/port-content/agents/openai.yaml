@@ -1,0 +1,4 @@
+interface:
+  display_name: "Port Content"
+  short_description: "Port BeaconOS content into deep modules"
+  default_prompt: "Use $port-content to port established BeaconOS content into this frontend."

@@ -1,0 +1,255 @@
+.deep-module-layout {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: clamp(0.875rem, var(--dashboard-layout-gap, 0.875rem), 1.25rem);
+  /* Past this, a wider panel only pulls labels away from their values. */
+  max-width: 60rem;
+}
+
+.deep-module-pane {
+  min-width: 0;
+  min-height: 0;
+}
+
+.deep-module-pane--primary {
+  flex: var(--beacon-deep-primary-share);
+}
+
+.deep-module-pane--secondary {
+  flex: var(--beacon-deep-secondary-share);
+}
+
+.deep-module-card {
+  min-width: 0;
+  border: 1px solid var(--beacon-color-border-nested);
+  border-radius: var(--beacon-radius-nested-card);
+  background: var(--beacon-color-surface-nested);
+  padding: 0.875rem;
+  box-shadow: var(--beacon-shadow-nested-card);
+}
+
+.deep-module-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid rgb(37 99 235 / 0.1);
+}
+
+.deep-module-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--beacon-color-text-primary);
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.deep-module-card--primary {
+  border-color: var(--beacon-color-border-primary);
+  border-radius: var(--beacon-radius-primary-card);
+  background: var(--beacon-color-surface-primary);
+  box-shadow: var(--beacon-shadow-primary-card);
+}
+
+.deep-module-card--nested {
+  border-color: var(--beacon-color-border-nested);
+  border-radius: var(--beacon-radius-nested-card);
+  background: var(--beacon-color-surface-nested);
+  box-shadow: var(--beacon-shadow-nested-card);
+}
+
+.dark .deep-module-card__header {
+  border-bottom-color: rgb(255 255 255 / 0.08);
+}
+
+.deep-module-table-fit {
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.deep-module-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--beacon-color-text-body);
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+/* Name styles are display: block for text inside a cell; a cell that wears one must stay a cell. */
+td.self-service-table__primary,
+td.time-away-table__primary,
+td.joining-table__primary {
+  display: table-cell;
+}
+
+/* Too narrow for columns: one block per row, with the column name beside each value. */
+@container (max-width: 32rem) {
+  .deep-module-table--stacks,
+  .deep-module-table--stacks > tbody,
+  .deep-module-table--stacks > tbody > tr {
+    display: block;
+    width: 100%;
+  }
+
+  .deep-module-table--stacks > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .deep-module-table--stacks > tbody > tr {
+    border-bottom: 1px solid rgb(37 99 235 / 0.12);
+    padding: 0.625rem 0;
+  }
+
+  .deep-module-table--stacks > tbody > tr:last-child {
+    border-bottom: 0;
+  }
+
+  .deep-module-table--stacks > tbody > tr > td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100% !important;
+    border: 0 !important;
+    padding: 0.1875rem 0 !important;
+    text-align: right;
+  }
+
+  .deep-module-table--stacks > tbody > tr > td::before {
+    flex: 0 0 auto;
+    color: var(--beacon-color-text-secondary);
+    content: attr(data-label);
+    font-size: var(--beacon-type-metadata);
+    font-weight: 400;
+  }
+
+  /* The first column names the row, so it needs no label. */
+  .deep-module-table--stacks > tbody > tr > td:first-child {
+    display: block;
+    text-align: left;
+  }
+
+  .deep-module-table--stacks > tbody > tr > td:first-child::before {
+    content: none;
+  }
+
+  .dark .deep-module-table--stacks > tbody > tr {
+    border-bottom-color: rgb(255 255 255 / 0.08);
+  }
+}
+
+.deep-module-table__empty {
+  padding: 1.5rem 1rem;
+  color: var(--beacon-color-text-secondary);
+  font-size: var(--beacon-type-supporting);
+  text-align: center;
+}
+
+.deep-module-record-row {
+  min-width: 0;
+}
+
+.deep-module-scroll-content {
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.deep-module-button {
+  font-family: var(--beacon-font-family);
+}
+
+.deep-module-button:focus-visible,
+.deep-module-control:focus-visible {
+  outline: 2px solid var(--beacon-color-action);
+  outline-offset: 2px;
+}
+
+.deep-module-button:disabled,
+.deep-module-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.deep-module-button--primary {
+  border-color: var(--beacon-color-action);
+  background: var(--beacon-color-action);
+  color: #ffffff;
+}
+
+.deep-module-button--text,
+.deep-module-button--icon {
+  background: transparent;
+}
+
+.deep-module-field {
+  min-width: 0;
+}
+
+.deep-module-field__label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--beacon-color-text-secondary);
+  font-size: var(--beacon-type-metadata);
+  font-weight: 500;
+}
+
+.deep-module-field__description,
+.deep-module-field__error {
+  margin-top: 0.25rem;
+  font-size: var(--beacon-type-compact-metadata);
+}
+
+.deep-module-field__description {
+  color: var(--beacon-color-text-secondary);
+}
+
+.deep-module-field__error {
+  color: #dc2626;
+}
+
+.deep-module-control {
+  width: 100%;
+  font-family: var(--beacon-font-family);
+}
+
+@media (max-width: 1199.98px) {
+  .deep-module-layout {
+    flex-direction: column;
+    flex: 0 0 auto;
+    min-height: auto;
+  }
+
+  .deep-module-layout > .deep-module-pane--primary,
+  .deep-module-layout > .deep-module-pane--secondary {
+    width: 100%;
+    min-height: auto;
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  .deep-module-layout .deep-module-scroll-content {
+    min-height: auto;
+    flex: 0 0 auto;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  /* One column here, so a card would otherwise span the panel. */
+  .deep-module-layout .deep-module-card {
+    width: 100%;
+    max-width: 32rem;
+  }
+}

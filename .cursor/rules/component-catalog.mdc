@@ -1,0 +1,14 @@
+---
+description: Defer component staging/cataloging to the scc skill
+globs: src/components/**/*.{tsx,ts},src/App.tsx,docs/component-index.md
+alwaysApply: false
+---
+
+# Component catalog
+
+Use the **scc** skill when staging or cataloging UI.
+
+- Stage first.
+- If the source is another project: migrate 1:1, then apply project signature.
+- Catalog only when the user explicitly asks, with their custom name.
+- Index: `docs/component-index.md` — never auto-backfill.
